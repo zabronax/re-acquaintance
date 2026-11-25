@@ -1,0 +1,29 @@
+{
+  description = "Relearning coding after a year long hiatus.";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+  };
+
+  outputs =
+    { nixpkgs, ... }:
+    let
+      projectLib = import ./nix/lib.nix { inherit nixpkgs; };
+
+      supportedSystems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
+    in
+    {
+      devShells = projectLib.eachSystem supportedSystems (
+        { pkgs, ... }: {
+          default = pkgs.mkShell {
+            name = "development";
+            packages = with pkgs; [
+            ];
+          };
+        }
+      );
+    };
+}
