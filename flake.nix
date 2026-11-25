@@ -21,6 +21,7 @@
           default = pkgs.mkShell {
             name = "development";
             packages = with pkgs; [
+              opentofu
             ];
           };
         }

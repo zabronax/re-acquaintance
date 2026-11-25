@@ -1,2 +1,7 @@
 # Direnv local cache directory
 .direnv
+
+# Infrastructure as Code files
+.terraform
+*.tfvars
+*.tfstate*
