@@ -12,16 +12,9 @@ terraform {
   }
 }
 
-variable "github_token" {
-  description = "Token for managing the GitHub repository"
-  ephemeral   = true
-  sensitive   = true
-}
-
-provider "github" {
-  token = var.github_token
-}
-
+# ==================
+# = Secret Manager =
+# ==================
 variable "infisical_client_id" {
   description = "Client ID to use for interacting with Infisical"
   ephemeral   = true
@@ -42,4 +35,12 @@ provider "infisical" {
       client_secret = var.infisical_client_secret
     }
   }
+}
+
+# ===========================
+# = Provider configurations =
+# ===========================
+
+provider "github" {
+  token = ephemeral.infisical_secret.github_token.value
 }
