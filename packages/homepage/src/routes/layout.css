@@ -1,3 +1,138 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/* =========================================
+   Global layout
+========================================= */
+
+.page-layout {
+	display: grid;
+	grid-template-rows: 10svh minmax(100svh, auto) minmax(80svh, auto);
+}
+
+.site-header {
+	position: relative;
+	z-index: 10;
+}
+
+.site-footer {
+	min-height: 80svh;
+}
+
+/* =========================================
+   Reusable grids
+========================================= */
+
+.footer-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.intro-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.service-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.benefits-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* =========================================
+   Reusable elements
+========================================= */
+
+.nav-link {
+	@apply font-medium text-gray-600 transition-colors hover:text-blue-600;
+}
+
+.footer-link {
+	@apply transition-colors hover:text-white;
+}
+
+.section-label {
+	@apply text-sm font-semibold tracking-widest text-blue-600 uppercase;
+}
+
+.hero-image {
+	aspect-ratio: 16 / 7;
+}
+
+/* =========================================
+   Animations
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+	.product-card {
+		animation: fade-in-up 0.6s ease-out both;
+	}
+
+	@keyframes fade-in-up {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+}
+
+/* =========================================
+   Responsive layout
+========================================= */
+
+@media (max-width: 768px) {
+	.page-layout {
+		grid-template-rows: auto 1fr auto;
+	}
+
+	.site-header {
+		min-height: 10svh;
+		flex-wrap: wrap;
+		gap: 1rem;
+		padding-block: 1rem;
+	}
+
+	.footer-grid,
+	.intro-grid,
+	.product-grid,
+	.service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.benefits-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.site-footer {
+		min-height: 80svh;
+	}
+}
+
+@media (max-width: 480px) {
+	.footer-grid,
+	.intro-grid,
+	.product-grid,
+	.service-grid,
+	.benefits-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.hero-image {
+		aspect-ratio: 4 / 3;
+	}
+}

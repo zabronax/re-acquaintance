@@ -4,8 +4,8 @@
 	import { page } from '$app/state';
 	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
 	import './layout.css';
-	import DemoLinks from './demo/DemoLinks.svelte';
 	import favicon from '#lib/assets/favicon.svg';
+	import logo from '#lib/assets/logo.svg';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -13,10 +13,88 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>Re-Acquaintance</title>
+	<meta name="description" content="Discover our products, services and solutions." />
 </svelte:head>
 
-{@render children()}
-<DemoLinks />
+<div class="page-layout min-h-screen bg-white text-gray-900">
+	<!-- Header -->
+	<header class="site-header flex items-center justify-between px-6 md:px-12">
+		<a href={resolve('/')} class="flex items-center gap-3">
+			<img src={logo} alt="Organization logo" class="h-10 w-auto" />
+		</a>
+
+		<nav aria-label="Main navigation">
+			<ul class="flex items-center gap-4 md:gap-8">
+				<li>
+					<a href={resolve('/products')} class="nav-link"> Products </a>
+				</li>
+				<li>
+					<a href={resolve('/services')} class="nav-link"> Services </a>
+				</li>
+				<li>
+					<a href={resolve('/about')} class="nav-link"> About </a>
+				</li>
+				<li>
+					<a href={resolve('/contact')} class="nav-link"> Contact </a>
+				</li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- Main content -->
+	<main>
+		{@render children()}
+	</main>
+
+	<!-- Footer -->
+	<footer class="site-footer bg-gray-950 px-6 py-16 text-gray-300 md:px-12">
+		<div class="footer-grid mx-auto max-w-7xl gap-12">
+			<section class="space-y-4">
+				<h2 class="text-xl font-bold text-white">Organization</h2>
+
+				<p class="max-w-sm text-sm leading-relaxed">
+					Making better solutions accessible to everyone. Quality products and dependable services.
+				</p>
+
+				<p class="text-sm">hello@example.com</p>
+			</section>
+
+			<section class="space-y-4">
+				<h2 class="font-semibold text-white">Explore</h2>
+
+				<ul class="space-y-3 text-sm">
+					<li><a href={resolve('/products')} class="footer-link">Products</a></li>
+					<li><a href={resolve('/services')} class="footer-link">Services</a></li>
+					<li><a href={resolve('/about')} class="footer-link">About us</a></li>
+					<li><a href={resolve('/news')} class="footer-link">Latest news</a></li>
+				</ul>
+			</section>
+
+			<section class="space-y-4">
+				<h2 class="font-semibold text-white">Support</h2>
+
+				<ul class="space-y-3 text-sm">
+					<li><a href={resolve('/contact')} class="footer-link">Contact</a></li>
+					<li><a href={resolve('/faq')} class="footer-link">FAQ</a></li>
+					<li><a href={resolve('/support')} class="footer-link">Customer support</a></li>
+					<li><a href={resolve('/documentation')} class="footer-link">Documentation</a></li>
+				</ul>
+			</section>
+		</div>
+
+		<div
+			class="mx-auto mt-16 flex max-w-7xl flex-col justify-between gap-4 border-t border-gray-800 pt-8 text-sm md:flex-row"
+		>
+			<p>© 2026 Organization. All rights reserved.</p>
+
+			<div class="flex gap-6">
+				<a href={resolve('/privacy')} class="footer-link">Privacy</a>
+				<a href={resolve('/terms')} class="footer-link">Terms</a>
+			</div>
+		</div>
+	</footer>
+</div>
 
 <div style="display:none">
 	{#each locales as locale (locale)}

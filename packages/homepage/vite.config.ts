@@ -21,7 +21,7 @@ import { enhancedImages } from '@sveltejs/enhanced-img';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 export default defineConfig({
@@ -73,23 +73,38 @@ export default defineConfig({
 				extends: './vite.config.ts',
 				test: {
 					name: 'client',
+					setupFiles: './vitest-setup.ts',
 					browser: {
 						enabled: true,
 						provider: playwright(),
 						instances: [{ browser: 'chromium', headless: true }]
 					},
-					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-					exclude: ['src/lib/server/**']
+					include: ['src/**/*.spec.ts'],
+					exclude: ['src/lib/server/**', '**/*.vrt.spec.ts']
 				}
 			},
-
 			{
 				extends: './vite.config.ts',
 				test: {
 					name: 'server',
 					environment: 'node',
-					include: ['src/**/*.{test,spec}.{js,ts}'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+					include: ['src/**/*.spec.ts'],
+					exclude: ['src/**/*.spec.ts', '**/*.vrt.spec.ts']
+				}
+			},
+			{
+				extends: './vite.config.ts',
+				test: {
+					name: 'visual-regression',
+					setupFiles: './vitest-setup.ts',
+					browser: {
+						enabled: true,
+						provider: playwright(),
+						instances: [
+							{ browser: 'chromium', viewport: { width: 1280, height: 720 }, headless: true }
+						]
+					},
+					include: ['**/*.vrt.spec.ts']
 				}
 			}
 		]
