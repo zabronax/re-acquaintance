@@ -23,6 +23,8 @@
             packages = with pkgs; [
               opentofu
               infisical
+              pnpm
+              nodejs_26
             ];
           };
         }
