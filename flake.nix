@@ -22,6 +22,7 @@
             name = "development";
             packages = with pkgs; [
               opentofu
+              infisical
             ];
           };
         }

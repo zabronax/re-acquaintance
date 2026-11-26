@@ -1,22 +1,3 @@
-terraform {
-  required_providers {
-    github = {
-      source  = "integrations/github"
-      version = "~> 6.13"
-    }
-  }
-}
-
-variable "github_token" {
-  description = "Token for managing the GitHub repository"
-  ephemeral   = true
-  sensitive   = true
-}
-
-provider "github" {
-  token = var.github_token
-}
-
 resource "github_repository" "main_repository" {
   visibility = "private"
 
