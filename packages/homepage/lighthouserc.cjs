@@ -1,6 +1,20 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { expandVisitableRouteIds } = require('./src/lib/routes/expand-visitable-route-ids.js');
+
+// Mirror of `src/lib/routes/expand-visitable-route-ids.ts` (LHCI runs in plain Node).
+/** @param {string[]} routeIds @param {Record<string, string[]>} slugExpansions */
+function expandVisitableRouteIds(routeIds, slugExpansions) {
+	return routeIds.flatMap((routeId) => {
+		const expanded = slugExpansions[routeId];
+		if (expanded) {
+			return expanded;
+		}
+		if (routeId.includes('[')) {
+			return [];
+		}
+		return [routeId];
+	});
+}
 
 const PREVIEW_PORT = 4173;
 const PREVIEW_HOST = '127.0.0.1';

@@ -1,12 +1,10 @@
-/** @typedef {Record<string, string[]>} SlugExpansions */
+export type SlugExpansions = Record<string, string[]>;
 
 /**
  * Expands dynamic route ids to concrete paths (Node / LHCI; keep in sync with `visitable-page-paths.ts`).
- * @param {string[]} routeIds
- * @param {SlugExpansions} slugExpansions
  */
-export function expandVisitableRouteIds(routeIds, slugExpansions) {
-	return routeIds.flatMap((routeId) => {
+export function expandVisitableRouteIds(routeIds: string[], slugExpansions: SlugExpansions) {
+	return routeIds.flatMap((routeId: string) => {
 		const expanded = slugExpansions[routeId];
 		if (expanded) {
 			return expanded;
