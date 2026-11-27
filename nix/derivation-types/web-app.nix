@@ -68,7 +68,41 @@ let
 
     meta.description = "SvelteKit web app source with pnpm dependencies installed (offline store)";
   });
+
+  mkRapport =
+    {
+      name,
+      rapportPhase,
+      nativeBuildInputs ? [ ],
+      env ? { },
+    }:
+    stdenvNoCC.mkDerivation {
+      pname = "${packageJson.name}-rapport-${name}";
+      version = packageJson.version;
+      src = dependencies;
+      dontUnpack = true;
+      dontBuild = true;
+      nativeBuildInputs = [
+        nodejs
+        pnpm
+      ]
+      ++ nativeBuildInputs;
+      inherit env;
+      installPhase = ''
+        runHook preInstall
+        mkdir -p "$out"
+        echo ${name} > "$out/name"
+        cd ${dependencies}
+        ${rapportPhase}
+        runHook postInstall
+      '';
+    };
+
+  rapportsFile = "${src}/nix/rapports.nix";
+
+  rapports =
+    if builtins.pathExists rapportsFile then import rapportsFile { inherit mkRapport; } else { };
 in
 {
-  inherit dependencies;
+  inherit dependencies rapports;
 }
