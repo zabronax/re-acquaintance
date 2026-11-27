@@ -29,5 +29,17 @@
           };
         }
       );
+
+      packages = projectLib.eachSystem supportedSystems (
+        { pkgs, ... }:
+        let
+          mkWebApp = projectLib.mkWebApp pkgs;
+        in
+        {
+          homepage = mkWebApp {
+            root = ./packages/homepage;
+          };
+        }
+      );
     };
 }
