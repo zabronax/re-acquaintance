@@ -26,6 +26,8 @@ vite.config.ts.timestamp-*
 .vitest
 # Playwright
 test-results
+# Lighthouse CI
+.lighthouseci
 # Paraglide
 src/lib/paraglide
 project.inlang/cache/
