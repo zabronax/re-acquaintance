@@ -1,54 +1,50 @@
-# sv
+# Homepage
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The **homepage** package is the project’s **multilingual public web front door**: SvelteKit on the edge, aimed at anonymous discovery and hand-off into the rest of the system. Locale policy lives in [`docs/i18n-policy.md`](docs/i18n-policy.md).
 
-## Creating a project
+## Responsibilities
 
-If you're seeing this, you've probably already done this step. Congrats!
+This package **owns**:
 
-```sh
-# create a new project
-npx sv create my-app
+- **SEO anonymous entry** — Public pages and routing for visitors who are not signed in.
+- **Referral and sharing landing** — Stable URLs meant to be distributed (referrals, campaigns, shares).
+- **Registration handler** — Entry paths for new users and accounts joining the platform.
+- **Product and service catalogue** — Presentation of what the organization sells and delivers.
+- **Documentation and service map** — Help, documentation, and how visitors find offerings and support.
+- **Company contact information and legalese** — Contact details and legal or policy copy for the organization.
+
+## Distribution / flow architecture
+
+**Cloudflare Workers** (`@sveltejs/adapter-cloudflare`), **SSR** for application routes, static files via the asset binding (`wrangler.jsonc`). Built with SvelteKit, Vite, Paraglide, and Wrangler.
+
+```mermaid
+flowchart LR
+  Browser --> Worker[SvelteKit SSR worker]
+  Worker --> Routes[Routes + hooks]
+  Routes --> UI[Paraglide messages]
+  Routes --> Content["#lib/content"]
+  Browser --> Assets[Static assets]
+  Content --> ContentFiles["content/{locale}/"]
 ```
 
-To recreate this project with the same configuration:
+On each request, the worker resolves locale, renders the route, and combines UI strings with organization copy from `content/{locale}/`. Static paths are served from the asset binding.
+
+## Development
 
 ```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" playwright="demo:yes" tailwindcss="plugins:typography,forms" enhanced-img paraglide="languageTags:en,nb+demo:yes" mdsvex="plugins:anchors,code-blocks,external-links,figures,page-data,toc,callouts,citations,elements,embeds,emoji,link-check,numbering,references,steps,tabs" devtools="plugins:rolldown,vite,vitest,oxc" sveltekit-adapter="adapter:static" --install pnpm .
+# from the repository root
+nix develop --command sh -c 'cd packages/homepage && pnpm install && pnpm run dev'
 ```
 
-## Adding features
+### Introspection rapports
 
-Add features to your project with `sv add`:
+Offline lab checks only. Coverage is defined by implementation (`src/**/*.spec.ts`, `e2e/`, [`docs/perf-lighthouse.md`](docs/perf-lighthouse.md)).
 
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+| Concept               | Run                                                             |
+| --------------------- | --------------------------------------------------------------- |
+| Functional invariants | `pnpm run test:unit` · `pnpm run check` · `pnpm run i18n:check` |
+| Visual regression     | `pnpm run test:vrt` · `pnpm run test:vrt:update`                |
+| Content parity        | `pnpm run test:unit`                                            |
+| Flows                 | `pnpm run test:e2e`                                             |
+| Compliance            | `pnpm run test:e2e`                                             |
+| Lab performance       | `pnpm run perf:lighthouse`                                      |
