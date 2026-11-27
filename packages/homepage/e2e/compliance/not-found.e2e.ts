@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { errorFallbackPath } from './error-fallback-path.js';
 
-const missingPath = '/this-route-does-not-exist';
+const missingPath = errorFallbackPath;
 
 test.describe('Not found compliance', () => {
 	test('unknown URLs surface a visible 404 error page', async ({ page }) => {
