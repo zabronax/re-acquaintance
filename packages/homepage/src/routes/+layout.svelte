@@ -1,9 +1,8 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import * as m from '#lib/paraglide/messages.js';
-	import { getLocale, locales, localizeHref, type Locale } from '#lib/paraglide/runtime.js';
+	import { localizePath, localizedResolve } from '#lib/i18n/navigation.js';
+	import { deLocalizeHref, getLocale, locales, type Locale } from '#lib/paraglide/runtime.js';
 
 	const languageLabel = (locale: Locale) => {
 		switch (locale) {
@@ -31,23 +30,23 @@
 <div class="page-layout min-h-screen bg-white text-gray-900">
 	<!-- Header -->
 	<header class="site-header flex items-center justify-between px-6 md:px-12">
-		<a href={resolve('/')} class="flex items-center gap-3">
+		<a href={localizedResolve('/')} class="flex items-center gap-3">
 			<img src={logo} alt="Organization logo" class="h-10 w-auto" />
 		</a>
 
 		<nav aria-label="Main navigation">
 			<ul class="flex items-center gap-4 md:gap-8">
 				<li>
-					<a href={resolve('/products')} class="nav-link"> Products </a>
+					<a href={localizedResolve('/products')} class="nav-link"> Products </a>
 				</li>
 				<li>
-					<a href={resolve('/services')} class="nav-link"> Services </a>
+					<a href={localizedResolve('/services')} class="nav-link"> Services </a>
 				</li>
 				<li>
-					<a href={resolve('/about')} class="nav-link"> About </a>
+					<a href={localizedResolve('/about')} class="nav-link"> About </a>
 				</li>
 				<li>
-					<a href={resolve('/contact')} class="nav-link"> Contact </a>
+					<a href={localizedResolve('/contact')} class="nav-link"> Contact </a>
 				</li>
 			</ul>
 		</nav>
@@ -57,7 +56,7 @@
 				{#each locales as locale (locale)}
 					<li>
 						<a
-							href={resolve(localizeHref(page.url.pathname, { locale }) as Path)}
+							href={localizePath(deLocalizeHref(page.url.pathname) as `/${string}`, locale)}
 							class="nav-link"
 							aria-current={getLocale() === locale ? 'page' : undefined}
 						>
@@ -91,10 +90,10 @@
 				<h2 class="font-semibold text-white">Explore</h2>
 
 				<ul class="space-y-3 text-sm">
-					<li><a href={resolve('/products')} class="footer-link">Products</a></li>
-					<li><a href={resolve('/services')} class="footer-link">Services</a></li>
-					<li><a href={resolve('/about')} class="footer-link">About us</a></li>
-					<li><a href={resolve('/news')} class="footer-link">Latest news</a></li>
+					<li><a href={localizedResolve('/products')} class="footer-link">Products</a></li>
+					<li><a href={localizedResolve('/services')} class="footer-link">Services</a></li>
+					<li><a href={localizedResolve('/about')} class="footer-link">About us</a></li>
+					<li><a href={localizedResolve('/news')} class="footer-link">Latest news</a></li>
 				</ul>
 			</section>
 
@@ -102,10 +101,10 @@
 				<h2 class="font-semibold text-white">Support</h2>
 
 				<ul class="space-y-3 text-sm">
-					<li><a href={resolve('/contact')} class="footer-link">Contact</a></li>
-					<li><a href={resolve('/faq')} class="footer-link">FAQ</a></li>
-					<li><a href={resolve('/support')} class="footer-link">Customer support</a></li>
-					<li><a href={resolve('/documentation')} class="footer-link">Documentation</a></li>
+					<li><a href={localizedResolve('/contact')} class="footer-link">Contact</a></li>
+					<li><a href={localizedResolve('/faq')} class="footer-link">FAQ</a></li>
+					<li><a href={localizedResolve('/support')} class="footer-link">Customer support</a></li>
+					<li><a href={localizedResolve('/documentation')} class="footer-link">Documentation</a></li>
 				</ul>
 			</section>
 		</div>
@@ -116,8 +115,8 @@
 			<p>© 2026 Organization. All rights reserved.</p>
 
 			<div class="flex gap-6">
-				<a href={resolve('/privacy')} class="footer-link">Privacy</a>
-				<a href={resolve('/terms')} class="footer-link">Terms</a>
+				<a href={localizedResolve('/privacy')} class="footer-link">Privacy</a>
+				<a href={localizedResolve('/terms')} class="footer-link">Terms</a>
 			</div>
 		</div>
 	</footer>

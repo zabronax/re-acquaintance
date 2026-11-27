@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { localizedResolve } from '#lib/i18n/navigation.js';
 	import { registrationStubs, type RegistrationKind } from './kinds';
 
 	let { kind }: { kind: RegistrationKind } = $props();
@@ -23,5 +23,7 @@
 		{copy.description}
 	</p>
 
-	<a href={resolve('/')} class="font-semibold text-blue-600 hover:text-blue-800"> Back to home </a>
+	<a href={localizedResolve('/')} class="font-semibold text-blue-600 hover:text-blue-800">
+		Back to home
+	</a>
 </section>

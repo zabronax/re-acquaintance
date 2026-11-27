@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { localizedResolve } from '#lib/i18n/navigation.js';
 	import { sections, products, services } from './configurations';
 
 	const benefits: { title: string; rational: string }[] & { length: 4 } = [
@@ -32,21 +32,21 @@
 
 			<div class="mx-auto grid w-fit grid-cols-2 grid-rows-2 gap-4">
 				<a
-					href={resolve('/products')}
+					href={localizedResolve('/products')}
 					class="rounded-lg border border-gray-300 px-6 py-3 font-semibold transition hover:bg-gray-100"
 				>
 					Explore products
 				</a>
 
 				<a
-					href={resolve('/services')}
+					href={localizedResolve('/services')}
 					class="rounded-lg border border-gray-300 px-6 py-3 font-semibold transition hover:bg-gray-100"
 				>
 					Discover services
 				</a>
 
 				<a
-					href={resolve('/registration')}
+					href={localizedResolve('/registration')}
 					class="col-span-2 rounded-lg bg-blue-600 px-6 py-3 font-extrabold text-white transition hover:bg-blue-700"
 				>
 					Register
@@ -121,7 +121,7 @@
 							</p>
 
 							<a
-								href={resolve(product.href)}
+								href={localizedResolve(product.href)}
 								class="inline-flex items-center font-semibold text-blue-600 hover:text-blue-800"
 							>
 								Learn more →
@@ -132,7 +132,7 @@
 			</div>
 
 			<div class="text-center">
-				<a href={resolve('/products')} class="font-semibold text-blue-600 hover:text-blue-800">
+				<a href={localizedResolve('/products')} class="font-semibold text-blue-600 hover:text-blue-800">
 					View all products →
 				</a>
 			</div>
@@ -174,7 +174,7 @@
 			</div>
 
 			<a
-				href={resolve('/services')}
+				href={localizedResolve('/services')}
 				class="inline-flex font-semibold text-blue-600 hover:text-blue-800"
 			>
 				Explore our services →
@@ -215,7 +215,7 @@
 			</p>
 
 			<a
-				href={resolve('/contact')}
+				href={localizedResolve('/contact')}
 				class="inline-flex rounded-lg bg-white px-8 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
 			>
 				Get in touch

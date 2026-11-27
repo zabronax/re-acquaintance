@@ -9,7 +9,7 @@
 
 British English is the default. Use formal locale tags everywhere (settings, `html[lang]`, Paraglide).
 
-Prefixed `en-GB` URLs (e.g. `/en-GB/registration`) are **not** canonical: `hooks.server.ts` issues a **307** to the unprefixed path (`/registration`). Prefer unprefixed links in the UI (`localizeHref` for `en-GB`).
+Prefixed `en-GB` URLs (e.g. `/en-GB/registration`) are **not** canonical: `hooks.server.ts` issues a **307** to the unprefixed path (`/registration`). Prefer unprefixed links for `en-GB`. Use `localizedResolve()` from `#lib/i18n/navigation.js` for internal hrefs so `nb-NO` keeps the `/nb-NO` prefix.
 
 ## Split locale strategy
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { localizedResolve } from '#lib/i18n/navigation.js';
 	import type { ErrorProps } from './$types';
 
 	let { error }: ErrorProps = $props();
@@ -23,7 +23,7 @@
 	</p>
 
 	<a
-		href={resolve('/')}
+		href={localizedResolve('/')}
 		class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
 	>
 		Back to home

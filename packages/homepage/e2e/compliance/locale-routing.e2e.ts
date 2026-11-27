@@ -44,5 +44,12 @@ test.describe('Locale routing compliance', () => {
 			await expect(page).toHaveURL(/\/nb-NO\/?$/);
 			await expect(page.locator('html')).toHaveAttribute('lang', 'nb-NO');
 		});
+
+		await test.step('Verify internal links keep the Bokmål URL prefix', async () => {
+			const products = page
+				.getByRole('navigation', { name: 'Main navigation' })
+				.getByRole('link', { name: 'Products' });
+			await expect(products).toHaveAttribute('href', /\/nb-NO\/products\/?$/);
+		});
 	});
 });
