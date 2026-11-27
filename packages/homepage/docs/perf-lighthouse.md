@@ -15,7 +15,7 @@ Headless **lab** runs only — not runtime analytics. Reports are written to `.l
 | `pnpm run perf:lighthouse:preview` | Same, against an **already running** preview on port 4173 (`LHCI_SKIP_SERVER_START=1`)                     |
 | `pnpm run perf:lighthouse:assert`  | Run LHCI assertions on the last collect (placeholder warn-only floor until budgets exist)                  |
 
-URLs come from SvelteKit’s generated `route_meta_data.json` (same source as WCAG `pageRoutePaths`).
+URLs come from `visitablePagePaths` (static routes plus expanded catalogue slugs; same list as WCAG).
 
 **404 / error fallback** is intentionally omitted: Lighthouse treats non-2xx document responses as a failed navigation (`ERRORED_DOCUMENT_REQUEST`). Use Playwright compliance tests or a future DIY perf snapshot for `+error` surfaces.
 

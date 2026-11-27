@@ -192,6 +192,13 @@
 						<p class="mt-3 leading-relaxed text-gray-600">
 							{copy.description}
 						</p>
+
+						<a
+							href={localizedResolve(service.href)}
+							class="mt-6 inline-flex items-center font-semibold text-blue-600 hover:text-blue-800"
+						>
+							{m.product_learn_more()}
+						</a>
 					</article>
 				{/each}
 			</div>

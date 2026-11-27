@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { expandVisitableRouteIds } = require('./src/lib/routes/expand-visitable-route-ids.js');
 
 const PREVIEW_PORT = 4173;
 const PREVIEW_HOST = '127.0.0.1';
@@ -14,7 +15,16 @@ function loadPagePaths() {
 	}
 
 	const routeMeta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-	return Object.keys(routeMeta).sort();
+	const slugExpansions = {
+		'/product/[slug]': ['/product/one', '/product/two', '/product/three'],
+		'/service/[slug]': [
+			'/service/consultation-and-planning',
+			'/service/implementation-and-setup',
+			'/service/ongoing-support'
+		]
+	};
+
+	return expandVisitableRouteIds(Object.keys(routeMeta).sort(), slugExpansions);
 }
 
 /**
@@ -38,10 +48,10 @@ module.exports = {
 			...(skipServerStart
 				? {}
 				: {
-						startServerCommand: 'pnpm run build && pnpm run preview',
-						startServerReadyPattern: String(PREVIEW_PORT),
-						startServerReadyTimeout: 120_000
-					}),
+					startServerCommand: 'pnpm run build && pnpm run preview',
+					startServerReadyPattern: String(PREVIEW_PORT),
+					startServerReadyTimeout: 120_000
+				}),
 			url: targetUrls(),
 			numberOfRuns: 1,
 			settings: {
