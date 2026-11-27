@@ -8,7 +8,14 @@
 	const productItems = $derived(productsContent().items);
 	const serviceItems = $derived(servicesContent().items);
 	const home = $derived(org.home);
+
+	/** Matches `/static/images/*.webp` source files (see `file` / `sips` on disk). */
+	const marketingPhoto = { width: 2560, height: 1440 } as const;
 </script>
+
+<svelte:head>
+	<link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high" />
+</svelte:head>
 
 <div class="flex flex-col">
 	<!-- Hero -->
@@ -58,6 +65,10 @@
 				src="/images/hero.webp"
 				alt={home.hero.imageAlt}
 				class="h-full w-full object-cover"
+				width={marketingPhoto.width}
+				height={marketingPhoto.height}
+				fetchpriority="high"
+				decoding="async"
 			/>
 		</div>
 	</section>
@@ -82,6 +93,10 @@
 					src="/images/about.webp"
 					alt={home.about.imageAlt}
 					class="h-full w-full object-cover"
+					width={marketingPhoto.width}
+					height={marketingPhoto.height}
+					loading="lazy"
+					decoding="async"
 				/>
 			</div>
 		</div>
@@ -106,7 +121,15 @@
 					<article
 						class="product-card overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
 					>
-						<img src={product.image} alt={copy.name} class="aspect-4/3 w-full object-cover" />
+						<img
+							src={product.image}
+							alt={copy.name}
+							class="aspect-4/3 w-full object-cover"
+							width={marketingPhoto.width}
+							height={marketingPhoto.height}
+							loading="lazy"
+							decoding="async"
+						/>
 
 						<div class="space-y-4 p-6">
 							<h3 class="text-xl font-semibold">
