@@ -38,3 +38,5 @@ See `content/README.md`.
 Chrome and interaction strings are authored next to the route they serve (`src/routes/.../messages/{locale}.json`). Inlang merges them into Paraglide at build time. Call `#lib/paraglide/messages.js` from Svelte (`m.nav_products()`, etc.).
 
 Keep flow copy colocated so translators and engineers can adapt phrasing per locale (not word-for-word UI translation). Run `pnpm run i18n:check`.
+
+Public language switcher links use `data-sveltekit-reload` so locale changes perform a full document load (Paraglide and SSR re-run for the new URL). Private routes that keep locale in storage rather than the path should not rely on that pattern.

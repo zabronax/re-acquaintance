@@ -61,6 +61,7 @@
 						<a
 							href={localizePath(deLocalizeHref(page.url.pathname) as `/${string}`, locale)}
 							class="nav-link"
+							data-sveltekit-reload
 							aria-current={getLocale() === locale ? 'page' : undefined}
 						>
 							{languageLabel(locale)}
