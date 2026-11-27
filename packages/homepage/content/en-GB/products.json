@@ -1,0 +1,16 @@
+{
+	"items": {
+		"one": {
+			"name": "Product One",
+			"description": "A versatile solution designed to simplify your everyday workflow."
+		},
+		"two": {
+			"name": "Product Two",
+			"description": "A versatile solution designed to simplify your everyday workflow."
+		},
+		"three": {
+			"name": "Product Three",
+			"description": "A practical addition for those looking to take things further."
+		}
+	}
+}

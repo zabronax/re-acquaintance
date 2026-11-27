@@ -1,0 +1,16 @@
+{
+	"items": {
+		"one": {
+			"name": "Produkt én",
+			"description": "En allsidig løsning som forenkler arbeidsflyten din i hverdagen."
+		},
+		"two": {
+			"name": "Produkt to",
+			"description": "En allsidig løsning som forenkler arbeidsflyten din i hverdagen."
+		},
+		"three": {
+			"name": "Produkt tre",
+			"description": "Et praktisk tilskudd for deg som vil ta det et steg videre."
+		}
+	}
+}

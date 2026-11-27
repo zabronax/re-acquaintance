@@ -1,6 +1,7 @@
 import { page } from '$app/state';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import * as m from '#lib/paraglide/messages.js';
 import RootLayout from './+layout.svelte';
 import { createRawSnippet } from 'svelte';
 import { page as vitestPage } from 'vitest/browser';
@@ -28,7 +29,7 @@ describe('Root Layout', () => {
 		await render(RootLayout, { params: {}, children: mockChild, data: {} });
 
 		await expect
-			.element(vitestPage.getByRole('navigation', { name: 'Main navigation' }))
+			.element(vitestPage.getByRole('navigation', { name: m.nav_main_aria_label() }))
 			.toBeInTheDocument();
 	});
 
@@ -42,7 +43,7 @@ describe('Root Layout', () => {
 		await render(RootLayout, { params: {}, children: mockChild, data: {} });
 
 		await expect
-			.element(vitestPage.getByRole('navigation', { name: /language/i }))
+			.element(vitestPage.getByRole('navigation', { name: m.language_switcher_label() }))
 			.toBeInTheDocument();
 	});
 

@@ -1,0 +1,16 @@
+{
+	"items": {
+		"consultation": {
+			"name": "Consultation & Planning",
+			"description": "Get guidance on finding the right approach for your needs."
+		},
+		"implementation": {
+			"name": "Implementation & Setup",
+			"description": "Get guidance on finding the right approach for your needs."
+		},
+		"support": {
+			"name": "Ongoing Support",
+			"description": "We're here to help you maintain and improve your solutions."
+		}
+	}
+}

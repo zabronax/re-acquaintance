@@ -1,0 +1,7 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"error_status_label": "Error {status}",
+	"error_page_not_found": "Page not found",
+	"error_something_wrong": "Something went wrong",
+	"back_to_home": "Back to home"
+}

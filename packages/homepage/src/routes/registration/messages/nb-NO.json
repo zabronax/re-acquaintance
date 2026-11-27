@@ -1,0 +1,12 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"registration_self_serviced_section_label": "Kom i gang",
+	"registration_self_serviced_title": "Opprett kontoen din",
+	"registration_self_serviced_description": "Selvbetjent registrering har ingen eksisterende relasjon på plattformen. Kontoopprettelse er ikke koblet til ennå.",
+	"registration_referred_section_label": "Henvisning",
+	"registration_referred_title": "Fortsett med henvisningen",
+	"registration_referred_description": "Registrering via henvisning er knyttet til en eksisterende kunde eller partner. Validering av henvisning er ikke koblet til ennå.",
+	"registration_sponsored_section_label": "Sponset",
+	"registration_sponsored_title": "Bli med under sponsorat",
+	"registration_sponsored_description": "Sponsede kontoer opprettes og administreres for deg i første omgang. Overføring av eierskap er ikke koblet til ennå."
+}

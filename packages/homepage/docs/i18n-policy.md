@@ -25,6 +25,16 @@ Prefixed `en-GB` URLs (e.g. `/en-GB/registration`) are **not** canonical: `hooks
 
 Add new private roots under `urlPatterns` (identical path per locale) and matching `routeStrategies` entries before shipping those routes.
 
-## Messages
+## Two kinds of localized text
 
-Author in `messages/en-GB.json`, keep `nb-NO.json` in parity. Run `pnpm run i18n:check`.
+### Organization content (`content/{locale}/`)
+
+Products, services, organization profile, home marketing narrative, legalese metadata, and contact facts live as **static JSON per locale**. Load with `#lib/content` (`organizationContent()`, `productsContent()`, etc.). Locales may differ in structure and wording—this is not a mirror of a single master string table.
+
+See `content/README.md`.
+
+### UI / flow copy (Paraglide, colocated)
+
+Chrome and interaction strings are authored next to the route they serve (`src/routes/.../messages/{locale}.json`). Inlang merges them into Paraglide at build time. Call `#lib/paraglide/messages.js` from Svelte (`m.nav_products()`, etc.).
+
+Keep flow copy colocated so translators and engineers can adapt phrasing per locale (not word-for-word UI translation). Run `pnpm run i18n:check`.

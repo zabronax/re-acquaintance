@@ -1,0 +1,23 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"nav_main_aria_label": "Hovednavigasjon",
+	"nav_products": "Produkter",
+	"nav_services": "Tjenester",
+	"nav_about": "Om oss",
+	"nav_contact": "Kontakt",
+	"language_en_gb": "Engelsk (Storbritannia)",
+	"language_nb_no": "Norsk bokmål",
+	"language_switcher_label": "Språk",
+	"footer_explore_heading": "Utforsk",
+	"footer_support_heading": "Support",
+	"footer_products": "Produkter",
+	"footer_services": "Tjenester",
+	"footer_about_us": "Om oss",
+	"footer_latest_news": "Siste nytt",
+	"footer_contact": "Kontakt",
+	"footer_faq": "FAQ",
+	"footer_customer_support": "Kundestøtte",
+	"footer_documentation": "Dokumentasjon",
+	"footer_privacy": "Personvern",
+	"footer_terms": "Vilkår"
+}

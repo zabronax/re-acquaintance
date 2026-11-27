@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import * as m from '#lib/paraglide/messages.js';
+	import { organizationContent } from '#lib/content/index.js';
 	import { localizePath, localizedResolve } from '#lib/i18n/navigation.js';
 	import { deLocalizeHref, getLocale, locales, type Locale } from '#lib/paraglide/runtime.js';
+
+	const org = $derived(organizationContent());
 
 	const languageLabel = (locale: Locale) => {
 		switch (locale) {
@@ -23,30 +26,30 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>Re-Acquaintance</title>
-	<meta name="description" content="Discover our products, services and solutions." />
+	<title>{org.siteTitle}</title>
+	<meta name="description" content={org.metaDescription} />
 </svelte:head>
 
 <div class="page-layout min-h-screen bg-white text-gray-900">
 	<!-- Header -->
 	<header class="site-header flex items-center justify-between px-6 md:px-12">
 		<a href={localizedResolve('/')} class="flex items-center gap-3">
-			<img src={logo} alt="Organization logo" class="h-10 w-auto" />
+			<img src={logo} alt={org.logoAlt} class="h-10 w-auto" />
 		</a>
 
-		<nav aria-label="Main navigation">
+		<nav aria-label={m.nav_main_aria_label()}>
 			<ul class="flex items-center gap-4 md:gap-8">
 				<li>
-					<a href={localizedResolve('/products')} class="nav-link"> Products </a>
+					<a href={localizedResolve('/products')} class="nav-link">{m.nav_products()}</a>
 				</li>
 				<li>
-					<a href={localizedResolve('/services')} class="nav-link"> Services </a>
+					<a href={localizedResolve('/services')} class="nav-link">{m.nav_services()}</a>
 				</li>
 				<li>
-					<a href={localizedResolve('/about')} class="nav-link"> About </a>
+					<a href={localizedResolve('/about')} class="nav-link">{m.nav_about()}</a>
 				</li>
 				<li>
-					<a href={localizedResolve('/contact')} class="nav-link"> Contact </a>
+					<a href={localizedResolve('/contact')} class="nav-link">{m.nav_contact()}</a>
 				</li>
 			</ul>
 		</nav>
@@ -77,34 +80,38 @@
 	<footer class="site-footer bg-gray-950 px-6 py-16 text-gray-300 md:px-12">
 		<div class="footer-grid mx-auto max-w-7xl gap-12">
 			<section class="space-y-4">
-				<h2 class="text-xl font-bold text-white">Organization</h2>
+				<h2 class="text-xl font-bold text-white">{org.footer.heading}</h2>
 
 				<p class="max-w-sm text-sm leading-relaxed">
-					Making better solutions accessible to everyone. Quality products and dependable services.
+					{org.footer.blurb}
 				</p>
 
-				<p class="text-sm">hello@example.com</p>
+				<p class="text-sm">{org.contactEmail}</p>
 			</section>
 
 			<section class="space-y-4">
-				<h2 class="font-semibold text-white">Explore</h2>
+				<h2 class="font-semibold text-white">{m.footer_explore_heading()}</h2>
 
 				<ul class="space-y-3 text-sm">
-					<li><a href={localizedResolve('/products')} class="footer-link">Products</a></li>
-					<li><a href={localizedResolve('/services')} class="footer-link">Services</a></li>
-					<li><a href={localizedResolve('/about')} class="footer-link">About us</a></li>
-					<li><a href={localizedResolve('/news')} class="footer-link">Latest news</a></li>
+					<li><a href={localizedResolve('/products')} class="footer-link">{m.footer_products()}</a></li>
+					<li><a href={localizedResolve('/services')} class="footer-link">{m.footer_services()}</a></li>
+					<li><a href={localizedResolve('/about')} class="footer-link">{m.footer_about_us()}</a></li>
+					<li><a href={localizedResolve('/news')} class="footer-link">{m.footer_latest_news()}</a></li>
 				</ul>
 			</section>
 
 			<section class="space-y-4">
-				<h2 class="font-semibold text-white">Support</h2>
+				<h2 class="font-semibold text-white">{m.footer_support_heading()}</h2>
 
 				<ul class="space-y-3 text-sm">
-					<li><a href={localizedResolve('/contact')} class="footer-link">Contact</a></li>
-					<li><a href={localizedResolve('/faq')} class="footer-link">FAQ</a></li>
-					<li><a href={localizedResolve('/support')} class="footer-link">Customer support</a></li>
-					<li><a href={localizedResolve('/documentation')} class="footer-link">Documentation</a></li>
+					<li><a href={localizedResolve('/contact')} class="footer-link">{m.footer_contact()}</a></li>
+					<li><a href={localizedResolve('/faq')} class="footer-link">{m.footer_faq()}</a></li>
+					<li>
+						<a href={localizedResolve('/support')} class="footer-link">{m.footer_customer_support()}</a>
+					</li>
+					<li>
+						<a href={localizedResolve('/documentation')} class="footer-link">{m.footer_documentation()}</a>
+					</li>
 				</ul>
 			</section>
 		</div>
@@ -112,11 +119,11 @@
 		<div
 			class="mx-auto mt-16 flex max-w-7xl flex-col justify-between gap-4 border-t border-gray-800 pt-8 text-sm md:flex-row"
 		>
-			<p>© 2026 Organization. All rights reserved.</p>
+			<p>{org.footer.copyright}</p>
 
 			<div class="flex gap-6">
-				<a href={localizedResolve('/privacy')} class="footer-link">Privacy</a>
-				<a href={localizedResolve('/terms')} class="footer-link">Terms</a>
+				<a href={localizedResolve('/privacy')} class="footer-link">{m.footer_privacy()}</a>
+				<a href={localizedResolve('/terms')} class="footer-link">{m.footer_terms()}</a>
 			</div>
 		</div>
 	</footer>

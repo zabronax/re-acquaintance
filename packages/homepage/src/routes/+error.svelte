@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { localizedResolve } from '#lib/i18n/navigation.js';
+	import * as m from '#lib/paraglide/messages.js';
 	import type { ErrorProps } from './$types';
 
 	let { error }: ErrorProps = $props();
 
-	const heading = $derived(error.status === 404 ? 'Page not found' : 'Something went wrong');
+	const heading = $derived(
+		error.status === 404 ? m.error_page_not_found() : m.error_something_wrong()
+	);
 </script>
 
 <section
@@ -12,7 +15,7 @@
 	data-section="error"
 	aria-labelledby="error-heading"
 >
-	<p class="section-label">Error {error.status}</p>
+	<p class="section-label">{m.error_status_label({ status: error.status })}</p>
 
 	<h1 id="error-heading" class="text-3xl font-bold tracking-tight md:text-4xl">
 		{heading}
@@ -26,6 +29,6 @@
 		href={localizedResolve('/')}
 		class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
 	>
-		Back to home
+		{m.back_to_home()}
 	</a>
 </section>

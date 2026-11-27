@@ -1,0 +1,23 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"nav_main_aria_label": "Main navigation",
+	"nav_products": "Products",
+	"nav_services": "Services",
+	"nav_about": "About",
+	"nav_contact": "Contact",
+	"language_en_gb": "English (United Kingdom)",
+	"language_nb_no": "Norwegian Bokmål",
+	"language_switcher_label": "Language",
+	"footer_explore_heading": "Explore",
+	"footer_support_heading": "Support",
+	"footer_products": "Products",
+	"footer_services": "Services",
+	"footer_about_us": "About us",
+	"footer_latest_news": "Latest news",
+	"footer_contact": "Contact",
+	"footer_faq": "FAQ",
+	"footer_customer_support": "Customer support",
+	"footer_documentation": "Documentation",
+	"footer_privacy": "Privacy",
+	"footer_terms": "Terms"
+}

@@ -1,0 +1,16 @@
+{
+	"items": {
+		"consultation": {
+			"name": "Rådgivning og planlegging",
+			"description": "Få veiledning i å finne riktig tilnærming for dine behov."
+		},
+		"implementation": {
+			"name": "Implementering og oppsett",
+			"description": "Få veiledning i å finne riktig tilnærming for dine behov."
+		},
+		"support": {
+			"name": "Løpende støtte",
+			"description": "Vi hjelper deg å vedlikeholde og forbedre løsningene dine."
+		}
+	}
+}

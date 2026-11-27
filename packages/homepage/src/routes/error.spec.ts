@@ -2,6 +2,7 @@ import { page } from '$app/state';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page as vitestPage } from 'vitest/browser';
+import * as m from '#lib/paraglide/messages.js';
 import ErrorPage from './+error.svelte';
 
 beforeAll(() => {
@@ -16,7 +17,7 @@ describe('Error page', () => {
 		await render(ErrorPage, { error: { status: 404, message: 'Not Found' } });
 
 		await expect
-			.element(vitestPage.getByRole('heading', { name: 'Page not found' }))
+			.element(vitestPage.getByRole('heading', { name: m.error_page_not_found() }))
 			.toBeInTheDocument();
 	});
 
@@ -24,7 +25,7 @@ describe('Error page', () => {
 		await render(ErrorPage, { error: { status: 404, message: 'Not Found' } });
 
 		await expect
-			.element(vitestPage.getByRole('link', { name: /back to home/i }))
+			.element(vitestPage.getByRole('link', { name: m.back_to_home() }))
 			.toBeInTheDocument();
 	});
 });

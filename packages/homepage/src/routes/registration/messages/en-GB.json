@@ -1,0 +1,12 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"registration_self_serviced_section_label": "Get started",
+	"registration_self_serviced_title": "Create your account",
+	"registration_self_serviced_description": "Self-serviced sign-up has no existing relationship on the platform. Account creation is not connected yet.",
+	"registration_referred_section_label": "Referral",
+	"registration_referred_title": "Continue with your referral",
+	"registration_referred_description": "Referred sign-up is tied to an existing customer or partner. Referral validation is not connected yet.",
+	"registration_sponsored_section_label": "Sponsored",
+	"registration_sponsored_title": "Join under sponsorship",
+	"registration_sponsored_description": "Sponsored accounts are created and managed for you at first. Ownership transfer is not connected yet."
+}

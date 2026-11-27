@@ -1,0 +1,64 @@
+{
+	"siteTitle": "Re-Acquaintance",
+	"metaDescription": "Oppdag produktene, tjenestene og løsningene våre.",
+	"logoAlt": "Organisasjonens logo",
+	"contactEmail": "hello@example.com",
+	"footer": {
+		"heading": "Organisasjon",
+		"blurb": "Vi gjør bedre løsninger tilgjengelige for alle. Kvalitetsprodukter og pålitelige tjenester.",
+		"copyright": "© 2026 Organisasjon. Alle rettigheter reservert."
+	},
+	"home": {
+		"hero": {
+			"eyebrow": "Velkommen til organisasjonen",
+			"title": "Alt du trenger for å komme videre.",
+			"lede": "Oppdag gjennomtenkte produkter og pålitelige tjenester, samlet for å hjelpe deg å oppnå mer.",
+			"imageAlt": "Våre produkter og løsninger"
+		},
+		"about": {
+			"label": "Hvem vi er",
+			"title": "Gode løsninger starter med forståelse.",
+			"paragraphs": [
+				"Vi tror at gode løsninger starter med å forstå hva folk faktisk trenger.",
+				"Organisasjonen vår samler et nøye utvalg produkter og profesjonelle tjenester som gjør hverdagen enklere og skaper varig verdi."
+			],
+			"imageAlt": "Organisasjonen vår i arbeid"
+		},
+		"productsSection": {
+			"label": "Våre produkter",
+			"title": "Utforsk produktene våre.",
+			"lede": "Finn verktøyene og ressursene du trenger for å realisere ideene dine."
+		},
+		"servicesSection": {
+			"label": "Det vi tilbyr",
+			"title": "Tjenester bygget rundt dine behov.",
+			"lede": "Noen ganger trenger du mer enn et produkt. Du trenger ekspertise, støtte og noen som forstår det store bildet."
+		},
+		"benefits": {
+			"label": "Hvorfor velge oss",
+			"title": "En bedre opplevelse, fra start til slutt.",
+			"items": [
+				{
+					"title": "Kvalitet først",
+					"body": "Løsninger laget for å tåle tidens tann."
+				},
+				{
+					"title": "Kundefokus",
+					"body": "Dine behov og forventninger styrer måten vi jobber på."
+				},
+				{
+					"title": "Pålitelig støtte",
+					"body": "Vi er her når du trenger hjelp."
+				},
+				{
+					"title": "Praktiske løsninger",
+					"body": "Vi prioriterer det som fungerer i praksis."
+				}
+			]
+		},
+		"cta": {
+			"title": "La oss få noe til å skje.",
+			"body": "Enten du allerede vet hva du leter etter, eller bare vil utforske mulighetene, hører vi gjerne fra deg."
+		}
+	}
+}

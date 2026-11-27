@@ -1,0 +1,64 @@
+{
+	"siteTitle": "Re-Acquaintance",
+	"metaDescription": "Discover our products, services and solutions.",
+	"logoAlt": "Organization logo",
+	"contactEmail": "hello@example.com",
+	"footer": {
+		"heading": "Organization",
+		"blurb": "Making better solutions accessible to everyone. Quality products and dependable services.",
+		"copyright": "© 2026 Organization. All rights reserved."
+	},
+	"home": {
+		"hero": {
+			"eyebrow": "Welcome to Organization",
+			"title": "Everything you need to move forward.",
+			"lede": "Discover thoughtfully designed products and dependable services, all brought together to help you achieve more.",
+			"imageAlt": "Our products and solutions"
+		},
+		"about": {
+			"label": "Who we are",
+			"title": "Great solutions start with understanding.",
+			"paragraphs": [
+				"We believe that great solutions start with understanding what people actually need.",
+				"Our organization brings together a carefully selected range of products and professional services designed to make everyday tasks easier and create lasting value."
+			],
+			"imageAlt": "Our organization at work"
+		},
+		"productsSection": {
+			"label": "Our products",
+			"title": "Explore our products.",
+			"lede": "Find the tools and resources you need to bring your ideas to life."
+		},
+		"servicesSection": {
+			"label": "What we offer",
+			"title": "Services built around your needs.",
+			"lede": "Sometimes you need more than a product. You need expertise, support, and someone who understands the bigger picture."
+		},
+		"benefits": {
+			"label": "Why choose us",
+			"title": "A better experience, from start to finish.",
+			"items": [
+				{
+					"title": "Quality first",
+					"body": "Solutions designed to stand the test of time."
+				},
+				{
+					"title": "Customer focused",
+					"body": "Your needs and expectations guide our approach."
+				},
+				{
+					"title": "Reliable support",
+					"body": "We are here whenever you need assistance."
+				},
+				{
+					"title": "Practical solutions",
+					"body": "We prioritize things that work in the real world."
+				}
+			]
+		},
+		"cta": {
+			"title": "Let's make something happen.",
+			"body": "Whether you already know what you're looking for or simply want to explore your options, we'd love to hear from you."
+		}
+	}
+}

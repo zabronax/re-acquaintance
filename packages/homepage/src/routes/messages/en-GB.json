@@ -1,0 +1,10 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"hero_cta_products": "Explore products",
+	"hero_cta_services": "Discover services",
+	"hero_cta_register": "Register",
+	"product_learn_more": "Learn more →",
+	"products_view_all": "View all products →",
+	"services_explore_all": "Explore our services →",
+	"cta_button": "Get in touch"
+}

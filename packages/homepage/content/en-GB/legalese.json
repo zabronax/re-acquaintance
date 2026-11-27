@@ -1,0 +1,12 @@
+{
+	"documents": {
+		"privacy": {
+			"title": "Privacy Policy",
+			"summary": "How we collect, use, and protect personal data."
+		},
+		"terms": {
+			"title": "Terms of Service",
+			"summary": "The terms governing use of our products and services."
+		}
+	}
+}
