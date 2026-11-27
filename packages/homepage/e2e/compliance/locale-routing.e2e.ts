@@ -46,9 +46,9 @@ test.describe('Locale routing compliance', () => {
 		});
 
 		await test.step('Verify internal links keep the Bokmål URL prefix', async () => {
-			const products = page.locator('nav a[href*="/nb-NO/products"]').first();
-			await expect(products).toBeVisible();
-			await expect(products).toHaveAttribute('href', /\/nb-NO\/products\/?$/);
+			const product = page.locator('nav a[href*="/nb-NO/product"]').first();
+			await expect(product).toBeVisible();
+			await expect(product).toHaveAttribute('href', /\/nb-NO\/product\/?$/);
 		});
 	});
 });

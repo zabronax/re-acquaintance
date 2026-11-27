@@ -4,11 +4,11 @@ import { localizePath } from './navigation';
 
 describe('localizePath', () => {
 	it('prefixes canonical paths for nb-NO', () => {
-		expect(localizeHref('/products', { locale: 'nb-NO' })).toMatch(/^\/nb-NO\/products/);
+		expect(localizeHref('/product', { locale: 'nb-NO' })).toMatch(/^\/nb-NO\/product/);
 	});
 
 	it('keeps en-GB paths unprefixed', () => {
-		expect(localizeHref('/products', { locale: 'en-GB' })).toBe('/products');
+		expect(localizeHref('/product', { locale: 'en-GB' })).toBe('/product');
 	});
 
 	it('resolves through Kit path resolution', () => {

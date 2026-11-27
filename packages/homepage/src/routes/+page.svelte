@@ -38,14 +38,14 @@
 
 			<div class="mx-auto grid w-fit grid-cols-2 grid-rows-2 gap-4">
 				<a
-					href={localizedResolve('/products')}
+					href={localizedResolve('/product')}
 					class="rounded-lg border border-gray-300 px-6 py-3 font-semibold transition hover:bg-gray-100"
 				>
 					{m.hero_cta_products()}
 				</a>
 
 				<a
-					href={localizedResolve('/services')}
+					href={localizedResolve('/service')}
 					class="rounded-lg border border-gray-300 px-6 py-3 font-semibold transition hover:bg-gray-100"
 				>
 					{m.hero_cta_services()}
@@ -152,7 +152,10 @@
 			</div>
 
 			<div class="text-center">
-				<a href={localizedResolve('/products')} class="font-semibold text-blue-600 hover:text-blue-800">
+				<a
+					href={localizedResolve('/product')}
+					class="font-semibold text-blue-600 hover:text-blue-800"
+				>
 					{m.products_view_all()}
 				</a>
 			</div>
@@ -194,7 +197,7 @@
 			</div>
 
 			<a
-				href={localizedResolve('/services')}
+				href={localizedResolve('/service')}
 				class="inline-flex font-semibold text-blue-600 hover:text-blue-800"
 			>
 				{m.services_explore_all()}
@@ -234,7 +237,7 @@
 			</p>
 
 			<a
-				href={localizedResolve('/contact')}
+				href={localizedResolve('/about')}
 				class="inline-flex rounded-lg bg-white px-8 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
 			>
 				{m.cta_button()}

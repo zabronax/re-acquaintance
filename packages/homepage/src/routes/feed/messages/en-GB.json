@@ -1,0 +1,6 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"feed_section_label": "Public dashboard",
+	"feed_title": "Activity feed",
+	"feed_description": "Historical updates and live status overviews will appear here. Nothing is published yet."
+}

@@ -1,0 +1,6 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"feed_section_label": "Offentlig oversikt",
+	"feed_title": "Aktivitetsfeed",
+	"feed_description": "Historiske oppdateringer og live statusoversikter kommer hit. Ingenting er publisert ennå."
+}

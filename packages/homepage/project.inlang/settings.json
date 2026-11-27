@@ -9,7 +9,13 @@
 			"./src/routes/+layout/messages/{locale}.json",
 			"./src/routes/messages/{locale}.json",
 			"./src/routes/+error/messages/{locale}.json",
-			"./src/routes/registration/messages/{locale}.json"
+			"./src/routes/registration/messages/{locale}.json",
+			"./src/routes/about/messages/{locale}.json",
+			"./src/routes/feed/messages/{locale}.json",
+			"./src/routes/legalese/privacy/messages/{locale}.json",
+			"./src/routes/legalese/terms/messages/{locale}.json",
+			"./src/routes/product/messages/{locale}.json",
+			"./src/routes/service/messages/{locale}.json"
 		]
 	},
 	"baseLocale": "en-GB",

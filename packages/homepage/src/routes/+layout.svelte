@@ -20,6 +20,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import logo from '#lib/assets/logo.svg';
 	import type { LayoutProps } from './$types';
+	import { externalLinks } from './external-links.js';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -40,16 +41,13 @@
 		<nav aria-label={m.nav_main_aria_label()}>
 			<ul class="flex items-center gap-4 md:gap-8">
 				<li>
-					<a href={localizedResolve('/products')} class="nav-link">{m.nav_products()}</a>
+					<a href={localizedResolve('/product')} class="nav-link">{m.nav_products()}</a>
 				</li>
 				<li>
-					<a href={localizedResolve('/services')} class="nav-link">{m.nav_services()}</a>
+					<a href={localizedResolve('/service')} class="nav-link">{m.nav_services()}</a>
 				</li>
 				<li>
 					<a href={localizedResolve('/about')} class="nav-link">{m.nav_about()}</a>
-				</li>
-				<li>
-					<a href={localizedResolve('/contact')} class="nav-link">{m.nav_contact()}</a>
 				</li>
 			</ul>
 		</nav>
@@ -94,10 +92,16 @@
 				<h2 class="font-semibold text-white">{m.footer_explore_heading()}</h2>
 
 				<ul class="space-y-3 text-sm">
-					<li><a href={localizedResolve('/products')} class="footer-link">{m.footer_products()}</a></li>
-					<li><a href={localizedResolve('/services')} class="footer-link">{m.footer_services()}</a></li>
-					<li><a href={localizedResolve('/about')} class="footer-link">{m.footer_about_us()}</a></li>
-					<li><a href={localizedResolve('/news')} class="footer-link">{m.footer_latest_news()}</a></li>
+					<li>
+						<a href={localizedResolve('/product')} class="footer-link">{m.footer_products()}</a>
+					</li>
+					<li>
+						<a href={localizedResolve('/service')} class="footer-link">{m.footer_services()}</a>
+					</li>
+					<li>
+						<a href={localizedResolve('/about')} class="footer-link">{m.footer_about_us()}</a>
+					</li>
+					<li><a href={localizedResolve('/feed')} class="footer-link">{m.footer_feed()}</a></li>
 				</ul>
 			</section>
 
@@ -105,13 +109,25 @@
 				<h2 class="font-semibold text-white">{m.footer_support_heading()}</h2>
 
 				<ul class="space-y-3 text-sm">
-					<li><a href={localizedResolve('/contact')} class="footer-link">{m.footer_contact()}</a></li>
-					<li><a href={localizedResolve('/faq')} class="footer-link">{m.footer_faq()}</a></li>
 					<li>
-						<a href={localizedResolve('/support')} class="footer-link">{m.footer_customer_support()}</a>
+						<a
+							href={externalLinks.customerSupport}
+							class="footer-link"
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							{m.footer_customer_support()}
+						</a>
 					</li>
 					<li>
-						<a href={localizedResolve('/documentation')} class="footer-link">{m.footer_documentation()}</a>
+						<a
+							href={externalLinks.documentation}
+							class="footer-link"
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							{m.footer_documentation()}
+						</a>
 					</li>
 				</ul>
 			</section>
@@ -123,8 +139,8 @@
 			<p>{org.footer.copyright}</p>
 
 			<div class="flex gap-6">
-				<a href={localizedResolve('/privacy')} class="footer-link">{m.footer_privacy()}</a>
-				<a href={localizedResolve('/terms')} class="footer-link">{m.footer_terms()}</a>
+				<a href={localizedResolve('/legalese/privacy')} class="footer-link">{m.footer_privacy()}</a>
+				<a href={localizedResolve('/legalese/terms')} class="footer-link">{m.footer_terms()}</a>
 			</div>
 		</div>
 	</footer>

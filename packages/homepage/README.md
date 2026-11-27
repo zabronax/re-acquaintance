@@ -9,9 +9,10 @@ This package **owns**:
 - **SEO anonymous entry** — Public pages and routing for visitors who are not signed in.
 - **Referral and sharing landing** — Stable URLs meant to be distributed (referrals, campaigns, shares).
 - **Registration handler** — Entry paths for new users and accounts joining the platform.
-- **Product and service catalogue** — Presentation of what the organization sells and delivers.
-- **Documentation and service map** — Help, documentation, and how visitors find offerings and support.
-- **Company contact information and legalese** — Contact details and legal or policy copy for the organization.
+- **Product and service catalogue** — Presentation of what the organization sells and delivers (`/product`, `/service`, and detail routes beneath them).
+- **Public activity feed (`/feed`)** — The historical and live activity dashboard: timelines of updates plus status overviews, open to anonymous visitors (live probes and offline-capable surfaces are planned later).
+- **Outbound help links** — Documentation and customer support URLs in chrome (not in-app routes).
+- **Company about, contact, and legalese** — About and contact on `/about`; official documents under `/legalese/*`.
 
 ## Distribution / flow architecture
 
