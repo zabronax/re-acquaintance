@@ -1,0 +1,7 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"hello_world": "Hei, {name} fra bokmål!",
+	"language_en_gb": "Engelsk (Storbritannia)",
+	"language_nb_no": "Norsk bokmål",
+	"language_switcher_label": "Språk"
+}

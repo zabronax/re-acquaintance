@@ -27,13 +27,23 @@ describe('Root Layout', () => {
 	it('contains a navigation region', async () => {
 		await render(RootLayout, { params: {}, children: mockChild, data: {} });
 
-		await expect.element(vitestPage.getByRole('navigation')).toBeInTheDocument();
+		await expect
+			.element(vitestPage.getByRole('navigation', { name: 'Main navigation' }))
+			.toBeInTheDocument();
 	});
 
 	it('contains a main region', async () => {
 		await render(RootLayout, { params: {}, children: mockChild, data: {} });
 
 		await expect.element(vitestPage.getByRole('main')).toBeInTheDocument();
+	});
+
+	it('contains a language switcher', async () => {
+		await render(RootLayout, { params: {}, children: mockChild, data: {} });
+
+		await expect
+			.element(vitestPage.getByRole('navigation', { name: /language/i }))
+			.toBeInTheDocument();
 	});
 
 	it('contains a contentinfo region', async () => {

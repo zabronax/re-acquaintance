@@ -21,11 +21,13 @@
 		"test:vrt": "vitest --project visual-regression",
 		"test:vrt:update": "vitest --project visual-regression --update",
 		"test:e2e": "playwright install && playwright test",
-		"gen": "wrangler types"
+		"gen": "wrangler types",
+		"i18n:check": "inlang check --project ./project.inlang"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@eslint/js": "^10.0.1",
+		"@inlang/cli": "^3.7.1",
 		"@inlang/paraglide-js": "^3.2.2",
 		"@mdsvex/plugin-anchors": "^0.1.0",
 		"@mdsvex/plugin-callouts": "^0.1.0",

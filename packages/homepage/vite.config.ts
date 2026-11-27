@@ -63,7 +63,37 @@ export default defineConfig({
 		paraglideVitePlugin({
 			project: './project.inlang',
 			outdir: './src/lib/paraglide',
-			emitTsDeclarations: true
+			emitTsDeclarations: true,
+			strategy: ['url', 'baseLocale'],
+			urlPatterns: [
+				{
+					pattern: '/dashboard/:path(.*)?',
+					localized: [
+						['en-GB', '/dashboard/:path(.*)?'],
+						['nb-NO', '/dashboard/:path(.*)?']
+					]
+				},
+				{
+					pattern: '/',
+					localized: [
+						['en-GB', '/'],
+						['nb-NO', '/nb-NO']
+					]
+				},
+				{
+					pattern: '/:path(.*)?',
+					localized: [
+						['nb-NO', '/nb-NO/:path(.*)?'],
+						['en-GB', '/:path(.*)?']
+					]
+				}
+			],
+			routeStrategies: [
+				{
+					match: '/dashboard/:path(.*)?',
+					strategy: ['localStorage', 'cookie', 'baseLocale']
+				}
+			]
 		})
 	],
 	test: {

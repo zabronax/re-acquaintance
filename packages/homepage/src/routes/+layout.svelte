@@ -2,7 +2,18 @@
 	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
+	import * as m from '#lib/paraglide/messages.js';
+	import { getLocale, locales, localizeHref, type Locale } from '#lib/paraglide/runtime.js';
+
+	const languageLabel = (locale: Locale) => {
+		switch (locale) {
+			case 'en-GB':
+				return m.language_en_gb();
+			case 'nb-NO':
+				return m.language_nb_no();
+		}
+	};
+
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import logo from '#lib/assets/logo.svg';
@@ -38,6 +49,22 @@
 				<li>
 					<a href={resolve('/contact')} class="nav-link"> Contact </a>
 				</li>
+			</ul>
+		</nav>
+
+		<nav aria-label={m.language_switcher_label()} class="language-switcher">
+			<ul class="flex items-center gap-2 text-sm">
+				{#each locales as locale (locale)}
+					<li>
+						<a
+							href={resolve(localizeHref(page.url.pathname, { locale }) as Path)}
+							class="nav-link"
+							aria-current={getLocale() === locale ? 'page' : undefined}
+						>
+							{languageLabel(locale)}
+						</a>
+					</li>
+				{/each}
 			</ul>
 		</nav>
 	</header>
@@ -94,10 +121,4 @@
 			</div>
 		</div>
 	</footer>
-</div>
-
-<div style="display:none">
-	{#each locales as locale (locale)}
-		<a href={resolve(localizeHref(page.url.pathname, { locale }) as Path)}>{locale}</a>
-	{/each}
 </div>
