@@ -83,7 +83,7 @@
 
 			<div class="overflow-hidden rounded-xl bg-gray-100">
 				<img
-					src="/images/about.jpg"
+					src="/images/about.webp"
 					alt="Our organization at work"
 					class="h-full w-full object-cover"
 				/>
