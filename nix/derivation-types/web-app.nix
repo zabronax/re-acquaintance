@@ -1,6 +1,7 @@
 /**
-  Pure builders for a pnpm project, composed by `mkWebApp` into the flake
-  package shape `.#<app>.dependencies` and `.#<app>.rapports.*`.
+  Pure builders for a pnpm project. `mkWebApp` returns the built runtime as
+  `.#<app>`. The dependency workspace and rapports stay on that derivation as
+  `.#<app>.dependencies` and `.#<app>.rapports.*`.
 */
 let
   /**
@@ -40,7 +41,8 @@ let
         if builtins.pathExists hashFile then lib.removeSuffix "\n" (lib.readFile hashFile) else "";
 
       dependencies = stdenvNoCC.mkDerivation (finalAttrs: {
-        pname = packageJson.name;
+        # Distinct from the runtime package (`homepage` vs `homepage-deps`).
+        pname = "${packageJson.name}-deps";
         version = packageJson.version;
         inherit src;
 
@@ -131,9 +133,72 @@ let
     if builtins.pathExists rapportsFile then import rapportsFile { inherit mkRapport; } else { };
 
   /**
-    Bind the toolchain, install the pnpm workspace, then attach rapports.
+    Run `pnpm run build` in a writable copy of the dependency workspace and
+    copy `outputDir` (a path relative to the project root) onto `$out`.
+
+    The directory is a parameter because adapters do not share one output path.
+    `@sveltejs/adapter-cloudflare` 8 is a particularly awkward case: Wrangler
+    `assets.directory` (`.svelte-kit/cloudflare`) holds the static files and
+    `_worker.js`, but that worker imports `../cloudflare-tmp/server.js`, which
+    imports `../output/server`. Those relative paths only survive together when
+    `outputDir` is `.svelte-kit`. The server bundle then only needs Node
+    built-ins and `cloudflare:workers`.
+  */
+  mkPnpmProjectBuildArtefact =
+    {
+      lib,
+      stdenvNoCC,
+      nodejs,
+      pnpm,
+      packageJson,
+      dependencies,
+      outputDir,
+      meta,
+      passthru,
+    }:
+    stdenvNoCC.mkDerivation {
+      pname = packageJson.name;
+      version = packageJson.version;
+      src = dependencies;
+      inherit meta passthru;
+
+      nativeBuildInputs = [
+        nodejs
+        pnpm
+      ];
+
+      # `pnpm run build` is the package script plus pnpm's own prelude: lockfile
+      # and supply-chain checks, pending lifecycle scripts (`prepare`, native
+      # postinstalls), and whatever those tools fetch (the registry, Inlang
+      # plugins on jsDelivr). The JS build is not a closed input. Leave it.
+      # pnpm and wrangler also write under $HOME.
+      buildPhase = ''
+        runHook preBuild
+        export HOME=$TMPDIR
+        pnpm run build
+        runHook postBuild
+      '';
+
+      installPhase = ''
+        runHook preInstall
+        if [[ ! -d ${lib.escapeShellArg outputDir} ]]; then
+          echo "pnpm run build did not create ${outputDir}" >&2
+          exit 1
+        fi
+        mkdir -p "$out"
+        cp -a -- ${lib.escapeShellArg outputDir}/. "$out/"
+        runHook postInstall
+      '';
+    };
+
+  /**
+    Bind the toolchain, install the pnpm workspace, then return the runtime
+    derivation. `meta` is the callsite package metadata. Dependencies and
+    rapports are attributes of that derivation, so `nix build .#<app>` is the
+    runtime.
 
     SvelteKit web app factory (pnpm only). `root` is a flake path (git-filtered tree).
+    `outputDir` is the project-relative directory `pnpm run build` fills in.
   */
   mkWebApp =
     {
@@ -144,7 +209,11 @@ let
       fetchPnpmDeps,
       pnpmConfigHook,
     }:
-    { root }:
+    {
+      root,
+      outputDir,
+      meta,
+    }:
     let
       workspace = mkPnpmProjectDependencies {
         inherit
@@ -163,9 +232,20 @@ let
         inherit (workspace) src packageJson dependencies;
       };
     in
-    {
-      inherit (workspace) dependencies;
-      inherit rapports;
+    mkPnpmProjectBuildArtefact {
+      inherit
+        lib
+        stdenvNoCC
+        nodejs
+        pnpm
+        outputDir
+        meta
+        ;
+      inherit (workspace) packageJson dependencies;
+      passthru = {
+        inherit (workspace) dependencies;
+        inherit rapports;
+      };
     };
 in
 mkWebApp

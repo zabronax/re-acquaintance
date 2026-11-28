@@ -39,6 +39,13 @@
         {
           homepage = mkWebApp {
             root = ./packages/homepage;
+            # adapter-cloudflare@8 splits the worker across this tree. See
+            # mkPnpmProjectBuildArtefact.
+            outputDir = ".svelte-kit";
+            meta = {
+              description = "Multilingual public web front door.";
+              platforms = supportedSystems;
+            };
           };
         }
       );

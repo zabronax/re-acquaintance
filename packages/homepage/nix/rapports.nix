@@ -1,6 +1,7 @@
 /**
   Homepage Nix rapports — commands, artefacts, and tooling live here.
-  `mkWebApp` only attaches the dependency workspace and exposes `.#homepage.rapports.*`.
+  `mkWebApp` returns the runtime as `.#homepage`. The dependency workspace and
+  rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports.*`).
 
   Rapports run against the **offline `dependencies` tree** (no `prepare` / generated
   Paraglide output). That can differ from `nix develop` until those steps are part
