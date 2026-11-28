@@ -9,6 +9,11 @@ terraform {
       source  = "infisical/infisical"
       version = "~> 0.20.23"
     }
+
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.29.0"
+    }
   }
 }
 
@@ -37,10 +42,19 @@ provider "infisical" {
   }
 }
 
-# ===========================
-# = Provider configurations =
-# ===========================
+# ==========================
+# = Version Control System =
+# ==========================
 
 provider "github" {
   token = ephemeral.infisical_secret.github_token.value
+}
+
+# ===============
+# = Deployments =
+# ===============
+
+provider "cloudflare" {
+  email   = ephemeral.infisical_secret.cloudflare_email.value
+  api_key = ephemeral.infisical_secret.cloudflare_token.value
 }

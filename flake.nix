@@ -23,8 +23,9 @@
             packages = with pkgs; [
               opentofu
               infisical
-              pnpm
+              cf # Cloudflare CLI
               nodejs_26
+              pnpm
             ];
           };
         }
