@@ -8,48 +8,20 @@
 
   The dependency workspace and rapports stay on that derivation as
   `.#<app>.dependencies` and `.#<app>.rapports.*`.
+
+  The three builders come from the derivation-types scope. This function
+  names them and threads the project through; it does not carry the toolchain.
 */
 {
-  lib,
-  stdenvNoCC,
-  nodejs,
-  pnpm,
-  fetchPnpmDeps,
-  pnpmConfigHook,
+  mkPnpmProjectDependencies,
+  mkPnpmProjectRapports,
+  mkWranglerProjectBundle,
 }:
 {
   root,
   meta,
 }:
 let
-  mkPnpmProjectDependencies = import ../pnpm-project-dependencies {
-    inherit
-      lib
-      stdenvNoCC
-      nodejs
-      pnpm
-      fetchPnpmDeps
-      pnpmConfigHook
-      ;
-  };
-
-  mkPnpmProjectRapports = import ../pnpm-project-rapports {
-    inherit
-      stdenvNoCC
-      nodejs
-      pnpm
-      ;
-  };
-
-  mkWranglerProjectBundle = import ../wrangler-project-bundle {
-    inherit
-      lib
-      stdenvNoCC
-      nodejs
-      pnpm
-      ;
-  };
-
   workspace = mkPnpmProjectDependencies {
     inherit root;
   };

@@ -12,9 +12,7 @@ This type **owns**:
 ## Usage
 
 ```nix
-mkPnpmProjectRapports = import ../pnpm-project-rapports {
-  inherit stdenvNoCC nodejs pnpm;
-};
+mkPnpmProjectRapports = callPackage ../pnpm-project-rapports { };
 
 rapports = mkPnpmProjectRapports {
   inherit (workspace) src packageJson dependencies;

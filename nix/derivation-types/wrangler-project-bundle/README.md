@@ -13,9 +13,7 @@ This type **owns**:
 ## Usage
 
 ```nix
-mkWranglerProjectBundle = import ../wrangler-project-bundle {
-  inherit lib stdenvNoCC nodejs pnpm;
-};
+mkWranglerProjectBundle = callPackage ../wrangler-project-bundle { };
 
 bundle = mkWranglerProjectBundle {
   inherit (workspace) packageJson dependencies;

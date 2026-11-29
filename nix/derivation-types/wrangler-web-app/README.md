@@ -6,7 +6,7 @@
 
 This type **owns**:
 
-- **Composition** — [pnpm-project-dependencies](../pnpm-project-dependencies/README.md), [pnpm-project-rapports](../pnpm-project-rapports/README.md), and [wrangler-project-bundle](../wrangler-project-bundle/README.md), in that order.
+- **Composition** — [pnpm-project-dependencies](../pnpm-project-dependencies/README.md), [pnpm-project-rapports](../pnpm-project-rapports/README.md), and [wrangler-project-bundle](../wrangler-project-bundle/README.md), received as arguments from the scope, in that order.
 - **The public outputs** — `.#<app>` is the bundle. `.#<app>.dependencies` and `.#<app>.rapports.*` stay on that derivation.
 
 ## Usage

@@ -12,9 +12,7 @@ This type **owns**:
 ## Usage
 
 ```nix
-mkPnpmProjectDependencies = import ../pnpm-project-dependencies {
-  inherit lib stdenvNoCC nodejs pnpm fetchPnpmDeps pnpmConfigHook;
-};
+mkPnpmProjectDependencies = callPackage ../pnpm-project-dependencies { };
 
 workspace = mkPnpmProjectDependencies {
   root = ./packages/homepage;
