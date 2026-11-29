@@ -26,6 +26,16 @@ resource "infisical_secret_folder" "vendors" {
   force_delete = false
 }
 
+resource "infisical_secret_folder" "deployment" {
+  name             = "deployment"
+  project_id       = infisical_project.this.id
+  environment_slug = local.environments.development
+  folder_path      = "/"
+
+  description  = "Secrets for deployment"
+  force_delete = false
+}
+
 # ==========
 # = GitHub =
 # ==========

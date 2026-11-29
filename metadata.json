@@ -1,6 +1,6 @@
 {
   "project_name": "re-acquaintance",
   "project_description": "A project for brushing up old skills.",
-  "project_homepage": "re-acquaintance.zabronax.com",
+  "project_domain": "re-acquaintance.zabronax.com",
   "project_tags": ["learning", "system", "iac"]
 }
