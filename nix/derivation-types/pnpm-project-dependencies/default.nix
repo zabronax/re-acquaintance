@@ -50,7 +50,7 @@ let
       version = finalAttrs.version;
       src = finalAttrs.src;
       inherit pnpm;
-      fetcherVersion = 4;
+      fetcherVersion = 5;
       hash = pnpmDepsHash;
     };
 
