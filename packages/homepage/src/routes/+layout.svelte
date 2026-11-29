@@ -113,7 +113,7 @@
 						<a
 							href={externalLinks.customerSupport}
 							class="footer-link"
-							rel="noopener noreferrer"
+							rel="external noopener noreferrer"
 							target="_blank"
 						>
 							{m.footer_customer_support()}
@@ -123,7 +123,7 @@
 						<a
 							href={externalLinks.documentation}
 							class="footer-link"
-							rel="noopener noreferrer"
+							rel="external noopener noreferrer"
 							target="_blank"
 						>
 							{m.footer_documentation()}
