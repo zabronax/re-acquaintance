@@ -3,10 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, ... }:
+    { nixpkgs, treefmt-nix, ... }:
     let
       projectLib = import ./nix { inherit nixpkgs; };
 
@@ -14,6 +18,11 @@
         "x86_64-linux"
         "aarch64-darwin"
       ];
+
+      treefmtEval = projectLib.eachSystem supportedSystems (
+        { pkgs, ... }:
+        treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix
+      );
     in
     {
       devShells = projectLib.eachSystem supportedSystems (
@@ -28,6 +37,9 @@
               nodejs_26
               pnpm
             ];
+            shellHook = ''
+              git config core.hooksPath githooks
+            '';
           };
         }
       );
@@ -48,6 +60,9 @@
         }
       );
 
-      formatter = projectLib.eachSystem supportedSystems ({ pkgs, ... }: pkgs.nixfmt-tree);
+      formatter = projectLib.eachSystem supportedSystems (
+        { system, ... }:
+        treefmtEval.${system}.config.build.wrapper
+      );
     };
 }
