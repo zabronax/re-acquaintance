@@ -1,4 +1,4 @@
-import { locators, page, type Locator } from 'vitest/browser';
+import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import LandingPage from './+page.svelte';
