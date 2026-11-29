@@ -45,6 +45,9 @@ let
         mkdir -p "$out"
         echo ${name} > "$out/name"
         cd ${dependencies}
+        # The workspace is already installed. Skip pnpm's pre-script
+        # reinstall, which would re-verify the lockfile against the registry.
+        export pnpm_config_verify_deps_before_run=false
         ${rapportPhase}
         runHook postInstall
       '';

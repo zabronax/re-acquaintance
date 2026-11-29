@@ -51,17 +51,17 @@ stdenvNoCC.mkDerivation {
     pnpm
   ];
 
-  # `pnpm run build` is the package script plus pnpm's own prelude: lockfile
-  # and supply-chain checks, and pending lifecycle scripts (`prepare`,
-  # native postinstalls). The homepage script reads its Inlang plugins from
-  # node_modules instead of jsDelivr; the sandbox still has no network.
-  # pnpm and wrangler also write under $HOME.
+  # The workspace is already installed, so skip pnpm's pre-script reinstall.
+  # The homepage script reads its Inlang plugins from node_modules instead of
+  # jsDelivr; the sandbox still has no network. pnpm and wrangler also write
+  # under $HOME.
   buildPhase = ''
     runHook preBuild
     export HOME=$TMPDIR
     export XDG_CONFIG_HOME=$TMPDIR
     export CI=true
     export WRANGLER_SEND_METRICS=false
+    export pnpm_config_verify_deps_before_run=false
     pnpm run build
     node node_modules/wrangler/bin/wrangler.js deploy --dry-run --outdir "$PWD/.wrangler-bundle"
     runHook postBuild
