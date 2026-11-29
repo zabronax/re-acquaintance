@@ -3,18 +3,24 @@
   `mkWranglerWebApp` returns the bundle as `.#homepage`. The dependency workspace and
   rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports.*`).
 
-  Rapports run against the **offline `dependencies` tree** (no `prepare` / generated
-  Paraglide output). That can differ from `nix develop` until those steps are part
-  of the workspace or a rapport phase.
+  Rapports run against the **offline `dependencies` tree**. That tree does not
+  run `prepare`, so generated Paraglide output is absent. The lint rapport copies
+  the tree first: `svelte-kit sync` has to write `$app/tsconfig` before ESLint can
+  load `tsconfig.json`, and the store path is read-only.
 
   A rapport derivation succeeds when the check **ran**; non-compliance is recorded
   in `$out` (`exit`, `log`) rather than failing the build.
 */
 { mkRapport }:
 let
+  # Brace group so a multi-line command is one shell command. A trailing
+  # newline would otherwise leave the redirect attached to an empty command,
+  # which truncates the log and records exit 0.
   record = id: cmd: ''
     set +e
-    ${cmd} > "$out/${id}.log" 2>&1
+    {
+      ${cmd}
+    } > "$out/${id}.log" 2>&1
     echo $? > "$out/${id}.exit"
     set -e
   '';
@@ -22,7 +28,16 @@ in
 {
   lint = mkRapport {
     name = "lint";
-    rapportPhase = record "lint" "pnpm run lint";
+    rapportPhase = record "lint" ''
+      work=$TMPDIR/lint-workspace
+      rm -rf "$work"
+      cp -a . "$work"
+      chmod -R u+w "$work"
+      cd "$work"
+      export HOME=$TMPDIR
+      export CI=true
+      node node_modules/@sveltejs/kit/svelte-kit.js sync && pnpm run lint
+    '';
   };
 
   i18n = mkRapport {
