@@ -10,6 +10,11 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	// Checked-in Wrangler output (`pnpm run gen`). Its eslint-disable comments
+	// target a different ruleset than this project.
+	{
+		ignores: ['worker-configuration.d.ts']
+	},
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,
 	svelte.configs.recommended,

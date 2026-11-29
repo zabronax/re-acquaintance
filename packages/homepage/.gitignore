@@ -28,6 +28,7 @@ vite.config.ts.timestamp-*
 test-results
 # Lighthouse CI
 .lighthouseci
-# Paraglide
+# Paraglide (each output directory also ships its own gitignore)
 src/lib/paraglide
+src/paraglide
 project.inlang/cache/
