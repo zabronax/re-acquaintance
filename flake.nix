@@ -42,6 +42,7 @@
             packages = with pkgs; [
               opentofu
               infisical
+              gh # GitHub CLI
               cf # Cloudflare CLI
               wrangler
               nodejs_26
