@@ -27,28 +27,21 @@ jobs:
       - name: Formatting
         run: nix fmt -- --fail-on-change
       - name: Materialize rapports
+        run: nix build .#homepage.rapports
+      - name: Summarize rapports
         run: |
           set -euo pipefail
           shopt -s nullglob
-          mkdir -p "$RUNNER_TEMP/nix-roots"
-          out="$(nix build .#homepage.rapports --print-out-paths --out-link "$RUNNER_TEMP/nix-roots/rapports")"
-          dest="$RUNNER_TEMP/rapports"
-          rm -rf "$dest"
-          mkdir -p "$dest"
-          printf '%s\n' "$GITHUB_SHA" > "$dest/rev"
-          cp -RL "$out/." "$dest/"
           {
-            printf '## Rapports\n\n'
-            printf '| Rapport | Exit |\n| --- | --- |\n'
-          } | tee "$GITHUB_STEP_SUMMARY"
-          for rapport in "$dest"/*/; do
-            id="$(basename "$rapport")"
-            code="$(tr -d '[:space:]' < "$rapport/$id.exit")"
-            printf '| %s | %s |\n' "$id" "$code" | tee -a "$GITHUB_STEP_SUMMARY"
-          done
+            for rapport in result/*/; do
+              id="$(basename "$rapport")"
+              code="$(tr -d '[:space:]' < "$rapport/$id.exit")"
+              printf '%s %s\n' "$id" "$code"
+            done
+          } | sort | tee rapports.summary "$GITHUB_STEP_SUMMARY"
       - name: Upload rapports
         uses: actions/upload-artifact@v7
         with:
           name: rapports-${{ github.sha }}
-          path: ${{ runner.temp }}/rapports
+          path: result
           if-no-files-found: error

@@ -8,10 +8,11 @@ A workflow step is one of:
 
 - **Set up dependencies** — The runner and the inputs a materialization needs.
 - **Materialize derivations** — Build a named set of derivations.
-- **Authenticate** — Credentials for a service that receives a store path.
-- **Push derivations/summary** — Send a store path or derived message to a service, and sign it when the service requires a signature.
+- **Summarize** — Transform a derivation's output into a log a policy can assert against.
+- **Authenticate/Sign** — Authenticate against another service or brand artifact with proof of own identity.
+- **Push derived data** — Send a nix derivation or another derived value to a service.
 
-Parsing a derivation's output, summarizing it, or copying pieces of `$out` into a new tree belongs in a derivation.
+Copying pieces of `$out` into a new tree belongs in a derivation.
 
 ## Continuous Integration
 
