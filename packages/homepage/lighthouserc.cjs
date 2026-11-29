@@ -62,10 +62,10 @@ module.exports = {
 			...(skipServerStart
 				? {}
 				: {
-					startServerCommand: 'pnpm run build && pnpm run preview',
-					startServerReadyPattern: String(PREVIEW_PORT),
-					startServerReadyTimeout: 120_000
-				}),
+						startServerCommand: 'pnpm run build && pnpm run preview',
+						startServerReadyPattern: String(PREVIEW_PORT),
+						startServerReadyTimeout: 120_000
+					}),
 			url: targetUrls(),
 			numberOfRuns: 1,
 			settings: {

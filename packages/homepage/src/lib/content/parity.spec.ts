@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { locales } from '#lib/paraglide/runtime.js';
-import {
-	legaleseContent,
-	organizationContent,
-	productsContent,
-	servicesContent
-} from './load.js';
+import { legaleseContent, organizationContent, productsContent, servicesContent } from './load.js';
 
 describe('content locale parity', () => {
 	for (const locale of locales) {

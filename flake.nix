@@ -47,5 +47,7 @@
           };
         }
       );
+
+      formatter = projectLib.eachSystem supportedSystems ({ pkgs, ... }: pkgs.nixfmt-tree);
     };
 }
