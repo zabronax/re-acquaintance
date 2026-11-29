@@ -35,14 +35,11 @@
       packages = projectLib.eachSystem supportedSystems (
         { pkgs, ... }:
         let
-          mkWebApp = projectLib.mkWebApp pkgs;
+          mkWranglerWebApp = projectLib.mkWranglerWebApp pkgs;
         in
         {
-          homepage = mkWebApp {
+          homepage = mkWranglerWebApp {
             root = ./packages/homepage;
-            # adapter-cloudflare@8 splits the worker across this tree. See
-            # mkPnpmProjectBuildArtefact.
-            outputDir = ".svelte-kit";
             meta = {
               description = "Multilingual public web front door.";
               platforms = supportedSystems;

@@ -9,9 +9,9 @@ in
 {
   inherit eachSystem;
 
-  mkWebApp =
+  mkWranglerWebApp =
     pkgs: args:
-    import ./derivation-types/web-app.nix {
+    import ./derivation-types/wrangler-web-app.nix {
       inherit (pkgs)
         lib
         stdenvNoCC

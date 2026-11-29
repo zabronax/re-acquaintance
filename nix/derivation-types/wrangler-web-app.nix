@@ -1,6 +1,12 @@
 /**
-  Pure builders for a pnpm project. `mkWebApp` returns the built runtime as
-  `.#<app>`. The dependency workspace and rapports stay on that derivation as
+  Pure builders for a pnpm project deployed with Wrangler.
+
+  `mkWranglerWebApp` returns the deploy bundle as `.#<app>`:
+
+    $out/worker/_worker.js
+    $out/assets/…
+
+  The dependency workspace and rapports stay on that derivation as
   `.#<app>.dependencies` and `.#<app>.rapports.*`.
 */
 let
@@ -133,26 +139,23 @@ let
     if builtins.pathExists rapportsFile then import rapportsFile { inherit mkRapport; } else { };
 
   /**
-    Run `pnpm run build` in a writable copy of the dependency workspace and
-    copy `outputDir` (a path relative to the project root) onto `$out`.
+    Run `pnpm run build`, then `wrangler deploy --dry-run`, and install the
+    bundle Wrangler would upload.
 
-    The directory is a parameter because adapters do not share one output path.
-    `@sveltejs/adapter-cloudflare` 8 is a particularly awkward case: Wrangler
-    `assets.directory` (`.svelte-kit/cloudflare`) holds the static files and
-    `_worker.js`, but that worker imports `../cloudflare-tmp/server.js`, which
-    imports `../output/server`. Those relative paths only survive together when
-    `outputDir` is `.svelte-kit`. The server bundle then only needs Node
-    built-ins and `cloudflare:workers`.
+    `@sveltejs/adapter-cloudflare` leaves a shim at
+    `.svelte-kit/cloudflare/_worker.js` that imports `../cloudflare-tmp` and
+    `../output`. Those paths only resolve inside the project tree, so Wrangler
+    bundles there. The installed output is just `worker/` and `assets/`.
+    Dry-run skips the upload API. `HOME` is empty so it does not read a
+    Wrangler login either.
   */
-  mkPnpmProjectBuildArtefact =
+  mkWranglerProjectBundle =
     {
-      lib,
       stdenvNoCC,
       nodejs,
       pnpm,
       packageJson,
       dependencies,
-      outputDir,
       meta,
       passthru,
     }:
@@ -175,32 +178,27 @@ let
       buildPhase = ''
         runHook preBuild
         export HOME=$TMPDIR
+        export XDG_CONFIG_HOME=$TMPDIR
+        export CI=true
+        export WRANGLER_SEND_METRICS=false
         pnpm run build
+        node node_modules/wrangler/bin/wrangler.js deploy --dry-run --outdir "$PWD/.wrangler-bundle"
         runHook postBuild
       '';
 
       installPhase = ''
         runHook preInstall
-        if [[ ! -d ${lib.escapeShellArg outputDir} ]]; then
-          echo "pnpm run build did not create ${outputDir}" >&2
-          exit 1
-        fi
-        mkdir -p "$out"
-        cp -a -- ${lib.escapeShellArg outputDir}/. "$out/"
+        node ${./../stage-wrangler-output.mjs} "$PWD" "$PWD/.wrangler-bundle" "$out"
         runHook postInstall
       '';
     };
 
   /**
-    Bind the toolchain, install the pnpm workspace, then return the runtime
-    derivation. `meta` is the callsite package metadata. Dependencies and
-    rapports are attributes of that derivation, so `nix build .#<app>` is the
-    runtime.
-
-    SvelteKit web app factory (pnpm only). `root` is a flake path (git-filtered tree).
-    `outputDir` is the project-relative directory `pnpm run build` fills in.
+    Bind the toolchain, install the pnpm workspace, then return the Wrangler
+    bundle. `meta` is the callsite package metadata. Dependencies and rapports
+    are attributes of that derivation, so `nix build .#<app>` is the bundle.
   */
-  mkWebApp =
+  mkWranglerWebApp =
     {
       lib,
       stdenvNoCC,
@@ -211,7 +209,6 @@ let
     }:
     {
       root,
-      outputDir,
       meta,
     }:
     let
@@ -232,13 +229,11 @@ let
         inherit (workspace) src packageJson dependencies;
       };
     in
-    mkPnpmProjectBuildArtefact {
+    mkWranglerProjectBundle {
       inherit
-        lib
         stdenvNoCC
         nodejs
         pnpm
-        outputDir
         meta
         ;
       inherit (workspace) packageJson dependencies;
@@ -248,4 +243,4 @@ let
       };
     };
 in
-mkWebApp
+mkWranglerWebApp

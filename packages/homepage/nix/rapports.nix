@@ -1,6 +1,6 @@
 /**
   Homepage Nix rapports — commands, artefacts, and tooling live here.
-  `mkWebApp` returns the runtime as `.#homepage`. The dependency workspace and
+  `mkWranglerWebApp` returns the bundle as `.#homepage`. The dependency workspace and
   rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports.*`).
 
   Rapports run against the **offline `dependencies` tree** (no `prepare` / generated
