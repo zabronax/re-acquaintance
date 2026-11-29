@@ -13,7 +13,7 @@ test.describe('Not found compliance', () => {
 		});
 
 		// 2. Verify the response is a not-found error
-		await test.step('Verify the response is a not-found error', async () => {
+		await test.step('Verify the response is a not-found error', () => {
 			expect(response?.status(), 'HTTP status should be 404').toBe(404);
 		});
 
