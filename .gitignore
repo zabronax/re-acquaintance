@@ -5,3 +5,9 @@
 .terraform
 *.tfvars
 *.tfstate*
+
+# Nix derivations
+result
+
+# Worker bundle and filtered assets produced at plan time
+deployments/environments/development/.homepage

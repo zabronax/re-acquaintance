@@ -18,8 +18,29 @@ resource "cloudflare_api_token" "development_deployment" {
   expires_on = timeadd(time_rotating.dev_token_timeperiod.rfc3339, "${30 * 24}h")
 
   # The following policies are required to:
-  # - Manage Cloudflare Workers
-  policies = []
+  # - Read Account information
+  policies = [
+    # Account introspection
+    {
+      effect = "allow"
+      permission_groups = [
+        { id : "c1fde68c7bcc44588cbb6ddbc16d6480" }
+      ]
+      resources = jsonencode({
+        "com.cloudflare.api.account.${cloudflare_account.re_acquaintance.id}" = "*"
+      })
+    },
+    # Worker Admin
+    {
+      effect = "allow"
+      permission_groups = [
+        { id = "98d78cd2433d4c3687191bc0244ef948" }
+      ],
+      resources = jsonencode({
+        "com.cloudflare.api.account.${cloudflare_account.re_acquaintance.id}" = "*"
+      })
+    }
+  ]
 }
 
 resource "infisical_secret" "deployment_cloudflare_token" {

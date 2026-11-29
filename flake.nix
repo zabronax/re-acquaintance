@@ -24,6 +24,7 @@
               opentofu
               infisical
               cf # Cloudflare CLI
+              wrangler
               nodejs_26
               pnpm
             ];
