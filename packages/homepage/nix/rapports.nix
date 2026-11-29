@@ -4,7 +4,8 @@
   rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports.*`).
 
   Rapports run against the **offline `dependencies` tree**, which does not run
-  `prepare`. The lint rapport copies that tree (the store path is read-only),
+  `prepare`. The lint rapport is ESLint. Formatting is the tree-wide `nix fmt`
+  check, not this one. The rapport copies that tree (the store path is read-only),
   then writes `$app/tsconfig` and the Paraglide modules ESLint's type-aware rules
   need. Inlang's plugins are loaded from node_modules; the sandbox has no network.
 
