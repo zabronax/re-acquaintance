@@ -9,7 +9,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build && wrangler types --check",
+		"build": "NODE_OPTIONS='--import ./nix/offline-inlang-plugins.mjs' vite build && wrangler types --check",
 		"preview": "wrangler dev .svelte-kit/cloudflare/_worker.js --port 4173",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "wrangler types --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -25,13 +25,15 @@
 		"perf:lighthouse:assert": "lhci assert",
 		"perf:lighthouse:preview": "svelte-kit sync && LHCI_SKIP_SERVER_START=1 lhci collect && lhci upload",
 		"gen": "wrangler types",
-		"i18n:check": "inlang check --project ./project.inlang"
+		"i18n:check": "NODE_OPTIONS='--import ./nix/offline-inlang-plugins.mjs' inlang check --project ./project.inlang"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@eslint/js": "^10.0.1",
 		"@inlang/cli": "^3.7.1",
 		"@inlang/paraglide-js": "^3.2.2",
+		"@inlang/plugin-m-function-matcher": "2.3.0",
+		"@inlang/plugin-message-format": "4.5.0",
 		"@lhci/cli": "^0.16.1",
 		"@mdsvex/plugin-anchors": "^0.1.0",
 		"@mdsvex/plugin-callouts": "^0.1.0",

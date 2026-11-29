@@ -171,9 +171,9 @@ let
       ];
 
       # `pnpm run build` is the package script plus pnpm's own prelude: lockfile
-      # and supply-chain checks, pending lifecycle scripts (`prepare`, native
-      # postinstalls), and whatever those tools fetch (the registry, Inlang
-      # plugins on jsDelivr). The JS build is not a closed input. Leave it.
+      # and supply-chain checks, and pending lifecycle scripts (`prepare`,
+      # native postinstalls). The homepage script reads its Inlang plugins from
+      # node_modules instead of jsDelivr; the sandbox still has no network.
       # pnpm and wrangler also write under $HOME.
       buildPhase = ''
         runHook preBuild
