@@ -1,25 +1,21 @@
 /**
- * Resolve the homepage deploy bundle for OpenTofu.
- *
- * `nix build .#homepage` produces `worker/_worker.js`, `assets/`, and
- * `_headers`. This program prints those paths. Bundling lives in the
- * derivation, not here.
+ * Build one flake package and print its store path.
  *
  * stdin: JSON `{ "flake", "package" }`
- * stdout: JSON `{ "worker", "assets", "headers", "main_module" }`
+ * stdout: JSON `{ "out" }`
  */
 
 import { spawnSync } from "node:child_process";
 import { stdin } from "node:process";
 import path from "node:path";
 
-interface BundleQuery {
+interface BuildQuery {
   flake: string;
   package: string;
 }
 
 async function main(): Promise<void> {
-  const query = JSON.parse(await readStdin()) as BundleQuery;
+  const query = JSON.parse(await readStdin()) as BuildQuery;
   const flake = path.resolve(query.flake);
   const build = spawnSync(
     "nix",
@@ -38,14 +34,7 @@ async function main(): Promise<void> {
     .at(-1);
   if (!out) fail("nix build did not print an output path");
 
-  process.stdout.write(
-    `${JSON.stringify({
-      worker: path.join(out, "worker", "_worker.js"),
-      assets: path.join(out, "assets"),
-      headers: path.join(out, "_headers"),
-      main_module: "_worker.js",
-    })}\n`,
-  );
+  process.stdout.write(`${JSON.stringify({ out })}\n`);
 }
 
 async function readStdin(): Promise<string> {
