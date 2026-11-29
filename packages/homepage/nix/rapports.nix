@@ -3,10 +3,10 @@
   `mkWranglerWebApp` returns the bundle as `.#homepage`. The dependency workspace and
   rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports.*`).
 
-  Rapports run against the **offline `dependencies` tree**. That tree does not
-  run `prepare`, so generated Paraglide output is absent. The lint rapport copies
-  the tree first: `svelte-kit sync` has to write `$app/tsconfig` before ESLint can
-  load `tsconfig.json`, and the store path is read-only.
+  Rapports run against the **offline `dependencies` tree**, which does not run
+  `prepare`. The lint rapport copies that tree (the store path is read-only),
+  then writes `$app/tsconfig` and the Paraglide modules ESLint's type-aware rules
+  need. Inlang's plugins are loaded from node_modules; the sandbox has no network.
 
   A rapport derivation succeeds when the check **ran**; non-compliance is recorded
   in `$out` (`exit`, `log`) rather than failing the build.
@@ -36,7 +36,15 @@ in
       cd "$work"
       export HOME=$TMPDIR
       export CI=true
-      node node_modules/@sveltejs/kit/svelte-kit.js sync && pnpm run lint
+      node node_modules/@sveltejs/kit/svelte-kit.js sync &&
+        NODE_OPTIONS='--import ./nix/offline-inlang-plugins.mjs' \
+          node node_modules/@inlang/paraglide-js/bin/run.js compile \
+            --project ./project.inlang \
+            --outdir ./src/lib/paraglide \
+            --strategy url baseLocale \
+            --emit-ts-declarations \
+            --silent &&
+        pnpm run lint
     '';
   };
 
