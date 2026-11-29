@@ -45,5 +45,17 @@ export default defineConfig(
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}
+	},
+	{
+		// Plain Node scripts outside tsconfig.json. Type-aware lint still runs
+		// for files the project service can load.
+		files: ['lighthouserc.cjs', 'nix/offline-inlang-plugins.mjs'],
+		...ts.configs.disableTypeChecked
+	},
+	{
+		files: ['**/*.cjs'],
+		rules: {
+			'@typescript-eslint/no-require-imports': 'off'
+		}
 	}
 );
