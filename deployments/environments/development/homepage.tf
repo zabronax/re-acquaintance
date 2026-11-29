@@ -1,28 +1,16 @@
 # Components required for deployment of the homepage
 
 locals {
-  homepage_root = "${path.root}/../../../packages/homepage"
-  svelte_kit    = "${local.homepage_root}/.svelte-kit"
-
-  # adapter-cloudflare writes a shim that imports the rest of .svelte-kit.
-  # Wrangler bundles that graph at deploy time. The provider uploads
-  # content_file as-is and does not read .assetsignore, so the bundle and a
-  # filtered asset directory are prepared before this version is planned.
-  homepage_wrangler    = jsondecode(file("${local.homepage_root}/wrangler.jsonc"))
-  homepage_build_files = sort(tolist(fileset(local.svelte_kit, "**")))
-  homepage_source_hash = sha256(join("", concat(
-    [filesha256("${local.homepage_root}/wrangler.jsonc")],
-    [for f in local.homepage_build_files : filesha256("${local.svelte_kit}/${f}")],
-  )))
+  repo_root         = abspath("${path.root}/../../..")
+  homepage_wrangler = jsondecode(file("${local.repo_root}/packages/homepage/wrangler.jsonc"))
 }
 
 data "external" "homepage_bundle" {
   program = ["node", "${path.module}/prepare-homepage.mts"]
 
   query = {
-    svelte_kit  = local.svelte_kit
-    out_dir     = "${path.root}/.homepage"
-    source_hash = local.homepage_source_hash
+    flake   = local.repo_root
+    package = "homepage"
   }
 }
 
@@ -65,7 +53,7 @@ resource "cloudflare_worker_version" "homepage" {
     {
       name         = "_headers"
       content_type = "text/plain"
-      content_file = "${local.svelte_kit}/cloudflare/_headers"
+      content_file = data.external.homepage_bundle.result.headers
     },
   ]
 }
