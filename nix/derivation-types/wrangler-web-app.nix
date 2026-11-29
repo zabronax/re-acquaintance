@@ -43,6 +43,7 @@ let
 
   mkWranglerProjectBundle = import ./wrangler-project-bundle.nix {
     inherit
+      lib
       stdenvNoCC
       nodejs
       pnpm
