@@ -22,7 +22,7 @@
   meta,
 }:
 let
-  mkPnpmProjectDependencies = import ./pnpm-project-dependencies.nix {
+  mkPnpmProjectDependencies = import ../pnpm-project-dependencies {
     inherit
       lib
       stdenvNoCC
@@ -33,7 +33,7 @@ let
       ;
   };
 
-  mkPnpmProjectRapports = import ./pnpm-project-rapports.nix {
+  mkPnpmProjectRapports = import ../pnpm-project-rapports {
     inherit
       stdenvNoCC
       nodejs
@@ -41,7 +41,7 @@ let
       ;
   };
 
-  mkWranglerProjectBundle = import ./wrangler-project-bundle.nix {
+  mkWranglerProjectBundle = import ../wrangler-project-bundle {
     inherit
       lib
       stdenvNoCC

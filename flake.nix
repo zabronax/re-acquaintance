@@ -8,7 +8,7 @@
   outputs =
     { nixpkgs, ... }:
     let
-      projectLib = import ./nix/lib.nix { inherit nixpkgs; };
+      projectLib = import ./nix { inherit nixpkgs; };
 
       supportedSystems = [
         "x86_64-linux"

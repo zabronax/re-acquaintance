@@ -1,17 +1,7 @@
 {
-  nixpkgs,
-}:
-let
-  eachSystem = import ./each-system.nix {
-    inherit nixpkgs;
-  };
-in
-{
-  inherit eachSystem;
-
   mkWranglerWebApp =
     pkgs: args:
-    import ./derivation-types/wrangler-web-app.nix {
+    import ./wrangler-web-app {
       inherit (pkgs)
         lib
         stdenvNoCC
