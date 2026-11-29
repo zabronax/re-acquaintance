@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Required SaaS, PaaS, and IaaS relationships, and how to authenticate.
+# This does not call vendor APIs.
+set -euo pipefail
+
+# shellcheck source=lib.sh
+. "$(cd "$(dirname "$0")" && pwd)/lib.sh"
+
+# Each required vendor is the command that establishes the relationship.
+required=(
+	"infisical login --domain https://eu.infisical.com"
+)
+
+ok "vendors" "${#required[@]}"
+for command in "${required[@]+"${required[@]}"}"; do
+	need "$command"
+done

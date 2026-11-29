@@ -18,15 +18,25 @@
         "x86_64-linux"
         "aarch64-darwin"
       ];
-
-      treefmtEval = projectLib.eachSystem supportedSystems (
-        { pkgs, ... }:
-        treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix
-      );
     in
-    {
+    rec {
+      apps = projectLib.eachSystem supportedSystems (
+        { pkgs, ... }:
+        {
+          setup-project = {
+            type = "app";
+            program = pkgs.lib.getExe (
+              projectLib.mkSetupProject pkgs {
+                metadata = ./metadata.json;
+              }
+            );
+          };
+        }
+      );
+
       devShells = projectLib.eachSystem supportedSystems (
-        { pkgs, ... }: {
+        { pkgs, system, ... }:
+        {
           default = pkgs.mkShell {
             name = "development";
             packages = with pkgs; [
@@ -38,7 +48,7 @@
               pnpm
             ];
             shellHook = ''
-              git config core.hooksPath githooks
+              ${apps.${system}.setup-project.program}
             '';
           };
         }
@@ -61,8 +71,8 @@
       );
 
       formatter = projectLib.eachSystem supportedSystems (
-        { system, ... }:
-        treefmtEval.${system}.config.build.wrapper
+        { pkgs, ... }:
+        (treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix).config.build.wrapper
       );
     };
 }

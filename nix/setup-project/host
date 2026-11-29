@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Host services. Docker/Podman will join this list when local containers do.
+set -euo pipefail
+
+# shellcheck source=lib.sh
+. "$(cd "$(dirname "$0")" && pwd)/lib.sh"
+setup_project_root
+
+# Each required host service is a command that must be on PATH.
+required=()
+ready=0
+for service in "${required[@]+"${required[@]}"}"; do
+	if command -v "$service" >/dev/null; then
+		ready=$((ready + 1))
+	else
+		need "$service is not on PATH"
+	fi
+done
+
+ok "host services" "${ready}/${#required[@]}"
