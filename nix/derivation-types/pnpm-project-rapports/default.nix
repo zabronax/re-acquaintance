@@ -1,11 +1,16 @@
 /**
   Build rapport derivations from `${src}/nix/rapports.nix` against the offline
-  dependency workspace. A missing rapports file yields an empty attrset.
+  dependency workspace. A missing rapports file yields an aggregate with no
+  children.
 
-  Each rapport runs with `dependencies` as its source (`dontUnpack`), so the
-  phase sees the installed tree rather than a fresh unpack of `root`.
+  The result is that aggregate. `.#<app>.rapports` links every rapport, and
+  `.#<app>.rapports.<name>` is that rapport. Each rapport runs with
+  `dependencies` as its source (`dontUnpack`), so the phase sees the installed
+  tree rather than a fresh unpack of `root`.
 */
 {
+  lib,
+  linkFarm,
   stdenvNoCC,
   nodejs,
   pnpm,
@@ -46,5 +51,12 @@ let
     };
 
   rapportsFile = "${src}/nix/rapports.nix";
+  checks =
+    if builtins.pathExists rapportsFile then import rapportsFile { inherit mkRapport; } else { };
+  aggregate = linkFarm "${packageJson.name}-rapports" (
+    lib.mapAttrsToList (name: path: {
+      inherit name path;
+    }) checks
+  );
 in
-if builtins.pathExists rapportsFile then import rapportsFile { inherit mkRapport; } else { }
+aggregate // checks

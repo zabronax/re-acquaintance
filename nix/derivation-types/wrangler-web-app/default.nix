@@ -7,7 +7,7 @@
     $out/assets/…
 
   The dependency workspace and rapports stay on that derivation as
-  `.#<app>.dependencies` and `.#<app>.rapports.*`.
+  `.#<app>.dependencies` and `.#<app>.rapports`. `.#<app>.rapports.<name>` is one rapport.
 
   The three builders come from the derivation-types scope. This function
   names them and threads the project through; it does not carry the toolchain.

@@ -6,8 +6,9 @@
 
 This type **owns**:
 
-- **Loading `nix/rapports.nix`** — A missing file yields an empty attribute set.
+- **Loading `nix/rapports.nix`** — A missing file yields an aggregate with no children.
 - **One derivation per rapport** — The phase runs with `dependencies` as its source, so it sees the installed tree.
+- **The aggregate** — `.#<app>.rapports` links every rapport. `.#<app>.rapports.<name>` is that rapport.
 
 ## Usage
 
@@ -17,5 +18,6 @@ mkPnpmProjectRapports = callPackage ../pnpm-project-rapports { };
 rapports = mkPnpmProjectRapports {
   inherit (workspace) src packageJson dependencies;
 };
-# rapports.lint, rapports.i18n, …
+# nix build .#homepage.rapports
+# nix build .#homepage.rapports.lint
 ```

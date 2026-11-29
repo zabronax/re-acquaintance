@@ -1,7 +1,7 @@
 /**
   Homepage Nix rapports — commands, artefacts, and tooling live here.
   `mkWranglerWebApp` returns the bundle as `.#homepage`. The dependency workspace and
-  rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports.*`).
+  rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports`).
 
   Rapports run against the **offline `dependencies` tree**, which does not run
   `prepare`. The lint rapport is ESLint. Formatting is the tree-wide `nix fmt`

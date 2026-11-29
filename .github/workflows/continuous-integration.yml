@@ -26,3 +26,29 @@ jobs:
           ln -sfn "$deps/node_modules" packages/homepage/node_modules
       - name: Formatting
         run: nix fmt -- --fail-on-change
+      - name: Materialize rapports
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p "$RUNNER_TEMP/nix-roots"
+          out="$(nix build .#homepage.rapports --print-out-paths --out-link "$RUNNER_TEMP/nix-roots/rapports")"
+          dest="$RUNNER_TEMP/rapports"
+          rm -rf "$dest"
+          mkdir -p "$dest"
+          printf '%s\n' "$GITHUB_SHA" > "$dest/rev"
+          cp -RL "$out/." "$dest/"
+          {
+            printf '## Rapports\n\n'
+            printf '| Rapport | Exit |\n| --- | --- |\n'
+          } | tee "$GITHUB_STEP_SUMMARY"
+          for rapport in "$dest"/*/; do
+            id="$(basename "$rapport")"
+            code="$(tr -d '[:space:]' < "$rapport/$id.exit")"
+            printf '| %s | %s |\n' "$id" "$code" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Upload rapports
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapports-${{ github.sha }}
+          path: ${{ runner.temp }}/rapports
+          if-no-files-found: error
