@@ -82,6 +82,7 @@ in
     };
     rapportPhase = record "unit" ''
       export CHROMIUM_EXECUTABLE=${pkgs.lib.escapeShellArg chrome}
+      export DBUS_SESSION_BUS_ADDRESS=disabled:
       ${prepare "unit"}
       # `pnpm run -- --run` forwards the extra `--`, and Vitest then treats
       # `--project` as a file filter and runs the visual-regression project too.

@@ -49,7 +49,7 @@ jobs:
 
       # Homepage rapports, then the log a policy can assert against.
       - name: Materialize rapports
-        run: nix build .#homepage.rapports
+        run: nix build .#homepage.rapports --print-build-logs
 
       - name: Summarize rapports
         run: |

@@ -32,7 +32,7 @@ const browserProvider = () =>
 			? {
 					launchOptions: {
 						executablePath: chromiumExecutable,
-						args: ['--no-sandbox', '--disable-dev-shm-usage']
+						args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
 					}
 				}
 			: undefined
@@ -110,6 +110,10 @@ export default defineConfig({
 			]
 		})
 	],
+	// The Linux sandbox never answers ::1. Vite's default origin is
+	// http://localhost, Chrome tries that first, and Vitest's page open has
+	// no timeout, so the rapport build waits until the job is cancelled.
+	server: chromiumExecutable ? { host: '127.0.0.1' } : undefined,
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
