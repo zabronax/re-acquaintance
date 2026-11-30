@@ -3,8 +3,13 @@ import { isUuid7, type Contractable } from '#lib/business/types.ts';
 export type ProductCopyId = 'one' | 'two' | 'three';
 export type ServiceCopyId = 'consultation' | 'implementation' | 'support';
 
-type Product = Contractable & { image: string; copyId: ProductCopyId };
-type Service = Contractable & { icon: string; copyId: ServiceCopyId };
+/** Catalogue identity. Localized name and description live in content, keyed by copyId. */
+type CatalogEntry = Pick<Contractable, 'identity'> & {
+	href: `/${string}`;
+};
+
+type Product = CatalogEntry & { image: string; copyId: ProductCopyId };
+type Service = CatalogEntry & { icon: string; copyId: ServiceCopyId };
 
 export const sections = {
 	hero: 'hero',

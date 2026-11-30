@@ -1,4 +1,4 @@
-export type SlugExpansions = Record<string, string[]>;
+export type SlugExpansions = Record<string, readonly string[]>;
 
 /**
  * Expands dynamic route ids to concrete paths (Node / LHCI; keep in sync with `visitable-page-paths.ts`).
