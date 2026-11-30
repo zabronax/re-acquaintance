@@ -1,4 +1,22 @@
-# Re-Acquaintance
+<h1 align="center">
+  Re-Acquaintance
+</h1>
+
+<!-- Project Activity and Conformance -->
+<p align="center">
+  <a href="https://github.com/zabronax/re-acquaintance/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/zabronax/re-acquaintance?style=for-the-badge&labelColor=282828&color=458588"></a>
+  <a href="https://github.com/zabronax/re-acquaintance/blob/main/flake.nix"><img alt="Nix Flakes" src="https://img.shields.io/static/v1?logo=nixos&logoColor=e0e0e0&label=Nix%20Flakes&labelColor=282828&message=Ready&color=458588&style=for-the-badge"></a>
+</p>
+
+<!-- Project Status -->
+<p align="center">
+  <a href="https://github.com/zabronax/re-acquaintance/actions/workflows/continuous-integration.yml"><img alt="Continuous Integration" src="https://img.shields.io/github/actions/workflow/status/zabronax/re-acquaintance/continuous-integration.yml?style=for-the-badge&label=CI&labelColor=282828"></a>
+</p>
+
+<!-- External resources -->
+<p align="center">
+  <a href="https://homepage-web-application.re-acquaintance.workers.dev"><img alt="Homepage" src="https://img.shields.io/badge/Homepage-888888?style=for-the-badge&logo=googlehome&logoColor=e0e0e0&labelColor=282828"></a>
+</p>
 
 A fresh project to brush of coding skills as well as systems development.
 

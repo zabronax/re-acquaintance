@@ -3,7 +3,7 @@ resource "github_repository" "main_repository" {
 
   name         = local.metadata.project_name
   description  = local.metadata.project_description
-  homepage_url = local.metadata.project_domain
+  homepage_url = local.metadata.project_homepage
   topics       = local.metadata.project_tags
 
   has_discussions = false
