@@ -14,11 +14,20 @@ concurrency:
 jobs:
   integrate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install Nix
-        uses: cachix/install-nix-action@v32
+        uses: DeterminateSystems/nix-installer-action@v23
+      - name: Set up Nix cache
+        uses: DeterminateSystems/magic-nix-cache-action@v15
+        with:
+          use-gha-cache: true
+          use-flakehub: false
       - name: Materialize dependencies
         run: |
           set -euo pipefail
