@@ -24,20 +24,6 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 
-/** Nix rapports set this to a store Chromium. Local runs keep Playwright's browser. */
-const chromiumExecutable = process.env.CHROMIUM_EXECUTABLE;
-const browserProvider = () =>
-	playwright(
-		chromiumExecutable
-			? {
-					launchOptions: {
-						executablePath: chromiumExecutable,
-						args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
-					}
-				}
-			: undefined
-	);
-
 export default defineConfig({
 	plugins: [
 		svelteDevtools(),
@@ -110,10 +96,6 @@ export default defineConfig({
 			]
 		})
 	],
-	// The Linux sandbox never answers ::1. Vite's default origin is
-	// http://localhost, Chrome tries that first, and Vitest's page open has
-	// no timeout, so the rapport build waits until the job is cancelled.
-	server: chromiumExecutable ? { host: '127.0.0.1' } : undefined,
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
@@ -124,7 +106,7 @@ export default defineConfig({
 					setupFiles: './vitest-setup.ts',
 					browser: {
 						enabled: true,
-						provider: browserProvider(),
+						provider: playwright(),
 						instances: [{ browser: 'chromium', headless: true }]
 					},
 					include: ['src/**/*.spec.ts'],
@@ -147,7 +129,7 @@ export default defineConfig({
 					setupFiles: './vitest-setup.ts',
 					browser: {
 						enabled: true,
-						provider: browserProvider(),
+						provider: playwright(),
 						instances: [
 							{ browser: 'chromium', viewport: { width: 1280, height: 720 }, headless: true }
 						]
