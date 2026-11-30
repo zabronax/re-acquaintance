@@ -1,5 +1,5 @@
 resource "github_repository" "main_repository" {
-  visibility = "private"
+  visibility = "public"
 
   name         = local.metadata.project_name
   description  = local.metadata.project_description
