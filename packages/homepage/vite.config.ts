@@ -24,6 +24,20 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+/** Nix rapports set this to a store Chromium. Local runs keep Playwright's browser. */
+const chromiumExecutable = process.env.CHROMIUM_EXECUTABLE;
+const browserProvider = () =>
+	playwright(
+		chromiumExecutable
+			? {
+					launchOptions: {
+						executablePath: chromiumExecutable,
+						args: ['--no-sandbox', '--disable-dev-shm-usage']
+					}
+				}
+			: undefined
+	);
+
 export default defineConfig({
 	plugins: [
 		svelteDevtools(),
@@ -106,7 +120,7 @@ export default defineConfig({
 					setupFiles: './vitest-setup.ts',
 					browser: {
 						enabled: true,
-						provider: playwright(),
+						provider: browserProvider(),
 						instances: [{ browser: 'chromium', headless: true }]
 					},
 					include: ['src/**/*.spec.ts'],
@@ -129,7 +143,7 @@ export default defineConfig({
 					setupFiles: './vitest-setup.ts',
 					browser: {
 						enabled: true,
-						provider: playwright(),
+						provider: browserProvider(),
 						instances: [
 							{ browser: 'chromium', viewport: { width: 1280, height: 720 }, headless: true }
 						]
