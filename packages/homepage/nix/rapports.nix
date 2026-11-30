@@ -4,10 +4,12 @@
   rapports stay on that derivation (`.#homepage.dependencies`, `.#homepage.rapports`).
 
   Rapports run against the **offline `dependencies` tree**, which does not run
-  `prepare`. The lint rapport is ESLint. Formatting is the tree-wide `nix fmt`
-  check, not this one. The rapport copies that tree (the store path is read-only),
-  then writes `$app/tsconfig` and the Paraglide modules ESLint's type-aware rules
-  need. Inlang's plugins are loaded from node_modules; the sandbox has no network.
+  `prepare`. The lint rapport is ESLint. The check rapport is `pnpm run check`
+  (Wrangler types, SvelteKit sync, svelte-check). Formatting is the tree-wide
+  `nix fmt` check, not either of these. Lint and check copy that tree (the store
+  path is read-only), then write `$app/tsconfig` and the Paraglide modules
+  type-aware rules need. Inlang's plugins are loaded from node_modules; the
+  sandbox has no network.
 
   A rapport derivation succeeds when the check **ran**; non-compliance is recorded
   in `$out` (`exit`, `log`) rather than failing the build.
@@ -52,5 +54,28 @@ in
   i18n = mkRapport {
     name = "i18n";
     rapportPhase = record "i18n" "pnpm run i18n:check";
+  };
+
+  check = mkRapport {
+    name = "check";
+    rapportPhase = record "check" ''
+      work=$TMPDIR/check-workspace
+      rm -rf "$work"
+      cp -a . "$work"
+      chmod -R u+w "$work"
+      cd "$work"
+      export HOME=$TMPDIR
+      export CI=true
+      export WRANGLER_SEND_METRICS=false
+      node node_modules/@sveltejs/kit/svelte-kit.js sync &&
+        NODE_OPTIONS='--import ./nix/offline-inlang-plugins.mjs' \
+          node node_modules/@inlang/paraglide-js/bin/run.js compile \
+            --project ./project.inlang \
+            --outdir ./src/lib/paraglide \
+            --strategy url baseLocale \
+            --emit-ts-declarations \
+            --silent &&
+        pnpm run check
+    '';
   };
 }
