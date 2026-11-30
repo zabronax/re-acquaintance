@@ -19,24 +19,38 @@ jobs:
       actions: write
       id-token: write
     steps:
+      # Host configuration.
+      # Checkout through the Nix store cache. Later groups run on this runner.
+
       - name: Checkout
         uses: actions/checkout@v7
+
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v23
+
       - name: Set up Nix cache
         uses: DeterminateSystems/magic-nix-cache-action@v15
         with:
           use-gha-cache: true
           use-flakehub: false
+
+      # Materialize.
+      # Each block is independent and can run in parallel. Steps inside a block stay in order.
+
+      # Homepage dependencies, then the formatting gate.
       - name: Materialize dependencies
         run: |
           set -euo pipefail
           deps="$(nix build .#homepage.dependencies --print-out-paths --no-link)"
           ln -sfn "$deps/node_modules" packages/homepage/node_modules
+
       - name: Formatting
         run: nix fmt -- --fail-on-change
+
+      # Homepage rapports, then the log a policy can assert against.
       - name: Materialize rapports
         run: nix build .#homepage.rapports
+
       - name: Summarize rapports
         run: |
           set -euo pipefail
@@ -48,6 +62,10 @@ jobs:
               printf '%s %s\n' "$id" "$code"
             done
           } | sort | tee rapports.summary "$GITHUB_STEP_SUMMARY"
+
+      # Project.
+      # Send materialized derivations to other systems.
+
       - name: Upload rapports
         uses: actions/upload-artifact@v7
         with:
