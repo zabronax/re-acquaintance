@@ -13,5 +13,10 @@
 		"prettier.config.js",
 		"eslint.config.js",
 		"playwright.config.ts"
+	],
+	"exclude": [
+		// Paraglide output. Imports use the .d.ts; the .js fails checkJs under Workers' Request.
+		"src/lib/paraglide",
+		"src/paraglide"
 	]
 }
